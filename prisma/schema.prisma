@@ -15,6 +15,7 @@ enum StatusSiklus {
 model Pengguna {
   id        String   @id @default(cuid())
   email     String   @unique
+  githubId String? @unique
   nama      String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

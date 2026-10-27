@@ -27,6 +27,7 @@ export type AggregatePengguna = {
 export type PenggunaMinAggregateOutputType = {
   id: string | null
   email: string | null
+  githubId: string | null
   nama: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -35,6 +36,7 @@ export type PenggunaMinAggregateOutputType = {
 export type PenggunaMaxAggregateOutputType = {
   id: string | null
   email: string | null
+  githubId: string | null
   nama: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -43,6 +45,7 @@ export type PenggunaMaxAggregateOutputType = {
 export type PenggunaCountAggregateOutputType = {
   id: number
   email: number
+  githubId: number
   nama: number
   createdAt: number
   updatedAt: number
@@ -53,6 +56,7 @@ export type PenggunaCountAggregateOutputType = {
 export type PenggunaMinAggregateInputType = {
   id?: true
   email?: true
+  githubId?: true
   nama?: true
   createdAt?: true
   updatedAt?: true
@@ -61,6 +65,7 @@ export type PenggunaMinAggregateInputType = {
 export type PenggunaMaxAggregateInputType = {
   id?: true
   email?: true
+  githubId?: true
   nama?: true
   createdAt?: true
   updatedAt?: true
@@ -69,6 +74,7 @@ export type PenggunaMaxAggregateInputType = {
 export type PenggunaCountAggregateInputType = {
   id?: true
   email?: true
+  githubId?: true
   nama?: true
   createdAt?: true
   updatedAt?: true
@@ -150,6 +156,7 @@ export type PenggunaGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type PenggunaGroupByOutputType = {
   id: string
   email: string
+  githubId: string | null
   nama: string | null
   createdAt: Date
   updatedAt: Date
@@ -179,6 +186,7 @@ export type PenggunaWhereInput = {
   NOT?: Prisma.PenggunaWhereInput | Prisma.PenggunaWhereInput[]
   id?: Prisma.StringFilter<"Pengguna"> | string
   email?: Prisma.StringFilter<"Pengguna"> | string
+  githubId?: Prisma.StringNullableFilter<"Pengguna"> | string | null
   nama?: Prisma.StringNullableFilter<"Pengguna"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Pengguna"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pengguna"> | Date | string
@@ -188,6 +196,7 @@ export type PenggunaWhereInput = {
 export type PenggunaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  githubId?: Prisma.SortOrderInput | Prisma.SortOrder
   nama?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -197,6 +206,7 @@ export type PenggunaOrderByWithRelationInput = {
 export type PenggunaWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  githubId?: string
   AND?: Prisma.PenggunaWhereInput | Prisma.PenggunaWhereInput[]
   OR?: Prisma.PenggunaWhereInput[]
   NOT?: Prisma.PenggunaWhereInput | Prisma.PenggunaWhereInput[]
@@ -204,11 +214,12 @@ export type PenggunaWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Pengguna"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pengguna"> | Date | string
   usaha?: Prisma.UsahaListRelationFilter
-}, "id" | "email">
+}, "id" | "email" | "githubId">
 
 export type PenggunaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  githubId?: Prisma.SortOrderInput | Prisma.SortOrder
   nama?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -223,6 +234,7 @@ export type PenggunaScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PenggunaScalarWhereWithAggregatesInput | Prisma.PenggunaScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Pengguna"> | string
   email?: Prisma.StringWithAggregatesFilter<"Pengguna"> | string
+  githubId?: Prisma.StringNullableWithAggregatesFilter<"Pengguna"> | string | null
   nama?: Prisma.StringNullableWithAggregatesFilter<"Pengguna"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Pengguna"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Pengguna"> | Date | string
@@ -231,6 +243,7 @@ export type PenggunaScalarWhereWithAggregatesInput = {
 export type PenggunaCreateInput = {
   id?: string
   email: string
+  githubId?: string | null
   nama?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -240,6 +253,7 @@ export type PenggunaCreateInput = {
 export type PenggunaUncheckedCreateInput = {
   id?: string
   email: string
+  githubId?: string | null
   nama?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -249,6 +263,7 @@ export type PenggunaUncheckedCreateInput = {
 export type PenggunaUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -258,6 +273,7 @@ export type PenggunaUpdateInput = {
 export type PenggunaUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -267,6 +283,7 @@ export type PenggunaUncheckedUpdateInput = {
 export type PenggunaCreateManyInput = {
   id?: string
   email: string
+  githubId?: string | null
   nama?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -275,6 +292,7 @@ export type PenggunaCreateManyInput = {
 export type PenggunaUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -283,6 +301,7 @@ export type PenggunaUpdateManyMutationInput = {
 export type PenggunaUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -291,6 +310,7 @@ export type PenggunaUncheckedUpdateManyInput = {
 export type PenggunaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  githubId?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -299,6 +319,7 @@ export type PenggunaCountOrderByAggregateInput = {
 export type PenggunaMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  githubId?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -307,6 +328,7 @@ export type PenggunaMaxOrderByAggregateInput = {
 export type PenggunaMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  githubId?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -346,6 +368,7 @@ export type PenggunaUpdateOneRequiredWithoutUsahaNestedInput = {
 export type PenggunaCreateWithoutUsahaInput = {
   id?: string
   email: string
+  githubId?: string | null
   nama?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -354,6 +377,7 @@ export type PenggunaCreateWithoutUsahaInput = {
 export type PenggunaUncheckedCreateWithoutUsahaInput = {
   id?: string
   email: string
+  githubId?: string | null
   nama?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -378,6 +402,7 @@ export type PenggunaUpdateToOneWithWhereWithoutUsahaInput = {
 export type PenggunaUpdateWithoutUsahaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -386,6 +411,7 @@ export type PenggunaUpdateWithoutUsahaInput = {
 export type PenggunaUncheckedUpdateWithoutUsahaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -425,6 +451,7 @@ export type PenggunaCountOutputTypeCountUsahaArgs<ExtArgs extends runtime.Types.
 export type PenggunaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  githubId?: boolean
   nama?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -435,6 +462,7 @@ export type PenggunaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type PenggunaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  githubId?: boolean
   nama?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -443,6 +471,7 @@ export type PenggunaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type PenggunaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  githubId?: boolean
   nama?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -451,12 +480,13 @@ export type PenggunaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type PenggunaSelectScalar = {
   id?: boolean
   email?: boolean
+  githubId?: boolean
   nama?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PenggunaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "nama" | "createdAt" | "updatedAt", ExtArgs["result"]["pengguna"]>
+export type PenggunaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "githubId" | "nama" | "createdAt" | "updatedAt", ExtArgs["result"]["pengguna"]>
 export type PenggunaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usaha?: boolean | Prisma.Pengguna$usahaArgs<ExtArgs>
   _count?: boolean | Prisma.PenggunaCountOutputTypeDefaultArgs<ExtArgs>
@@ -472,6 +502,7 @@ export type $PenggunaPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
+    githubId: string | null
     nama: string | null
     createdAt: Date
     updatedAt: Date
@@ -901,6 +932,7 @@ export interface Prisma__PenggunaClient<T, Null = never, ExtArgs extends runtime
 export interface PenggunaFieldRefs {
   readonly id: Prisma.FieldRef<"Pengguna", 'String'>
   readonly email: Prisma.FieldRef<"Pengguna", 'String'>
+  readonly githubId: Prisma.FieldRef<"Pengguna", 'String'>
   readonly nama: Prisma.FieldRef<"Pengguna", 'String'>
   readonly createdAt: Prisma.FieldRef<"Pengguna", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Pengguna", 'DateTime'>

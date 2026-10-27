@@ -76,6 +76,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const PenggunaScalarFieldEnum = {
   id: 'id',
   email: 'email',
+  githubId: 'githubId',
   nama: 'nama',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

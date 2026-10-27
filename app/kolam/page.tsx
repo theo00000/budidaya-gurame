@@ -1,5 +1,10 @@
-import KolamView from "@/features/kolam/KolamView";
+import { Suspense } from "react";
+import KolamDatabaseView from "@/features/kolam/KolamDatabaseView";
 
-export default function Page() {
-  return <KolamView />;
+export default function KolamPage() {
+  return (
+    <Suspense fallback={<p>Memuat data kolam…</p>}>
+      <KolamDatabaseView />
+    </Suspense>
+  );
 }
