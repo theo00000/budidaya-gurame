@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum StatusSiklus {
+  AKTIF
+  SELESAI
+}
+
+model Pengguna {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  nama      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  usaha Usaha[]
+}
+
+model Usaha {
+  id        String   @id @default(cuid())
+  nama      String
+  pemilikId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pemilik Pengguna @relation(fields: [pemilikId], references: [id], onDelete: Restrict)
+  kolam   Kolam[]
+
+  @@index([pemilikId])
+}
+
+model Kolam {
+  id             String    @id @default(cuid())
+  usahaId        String
+  nama           String
+  panjangMeter   Decimal?  @db.Decimal(10, 2)
+  lebarMeter     Decimal?  @db.Decimal(10, 2)
+  kedalamanMeter Decimal?  @db.Decimal(10, 2)
+  catatan        String?
+  diarsipkanPada DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  usaha  Usaha            @relation(fields: [usahaId], references: [id], onDelete: Restrict)
+  siklus SiklusBudidaya[]
+
+  @@unique([usahaId, nama])
+  @@index([usahaId, diarsipkanPada])
+}
+
+model SiklusBudidaya {
+  id      String       @id @default(cuid())
+  kolamId String
+  nama    String
+  status  StatusSiklus @default(AKTIF)
+
+  tanggalMulai   DateTime? @db.Date
+  tanggalSelesai DateTime? @db.Date
+
+  jumlahAwal     Int
+  jumlahTerkini  Int
+  jumlahEstimasi Boolean  @default(false)
+  beratRataGram  Decimal? @db.Decimal(10, 2)
+
+  // Format YYYY-MM, sesuai data target panen yang diketahui.
+  targetPanenMulai   String? @db.VarChar(7)
+  targetPanenSelesai String? @db.VarChar(7)
+
+  catatan   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  kolam Kolam @relation(fields: [kolamId], references: [id], onDelete: Restrict)
+
+  @@index([kolamId, status])
+}
