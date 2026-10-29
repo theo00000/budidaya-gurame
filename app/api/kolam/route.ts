@@ -1,3 +1,5 @@
+import { mutate } from "@/lib/server/manage";
+import { InputError } from "@/lib/server/validation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -72,10 +74,7 @@ export async function GET(request: Request) {
     } catch (error) {
         console.error("[GET /api/kolam]", error);
 
-        return Response.json(
-            { message: "Gagal memuat kolam." },
-            { status: 500 },
-        );
+        return Response.json({ message: "Gagal memuat kolam." }, { status: 500 });
     }
 }
 
@@ -173,31 +172,22 @@ export async function POST(request: Request) {
             );
         }
 
-        const kolam = await prisma.kolam.create({
-            data: {
-                nama,
-                usaha: {
-                    connect: {
-                        id: usaha.id,
-                        pemilikId: session.user.id,
-                    },
-                },
-            },
-            select: {
-                id: true,
-                usahaId: true,
-                nama: true,
-            },
+        await mutate(session.user.id, {
+            tipe: "kolam",
+            usahaId,
+            nama,
+            requestId: crypto.randomUUID(),
         });
-
+        const kolam = await prisma.kolam.findUnique({
+            where: { usahaId_nama: { usahaId, nama } },
+            select: { id: true, usahaId: true, nama: true },
+        });
         return Response.json({ kolam }, { status: 201 });
     } catch (error) {
+        if (error instanceof InputError)
+            return Response.json({ message: error.message }, { status: 400 });
         // Constraint unik database mencegah nama kolam ganda.
-        if (
-            error instanceof Error &&
-            "code" in error &&
-            error.code === "P2002"
-        ) {
+        if (error instanceof Error && "code" in error && error.code === "P2002") {
             return Response.json(
                 { message: "Nama kolam sudah digunakan dalam usaha ini." },
                 { status: 409 },
@@ -206,9 +196,6 @@ export async function POST(request: Request) {
 
         console.error("[POST /api/kolam]", error);
 
-        return Response.json(
-            { message: "Gagal membuat kolam." },
-            { status: 500 },
-        );
+        return Response.json({ message: "Gagal membuat kolam." }, { status: 500 });
     }
 }

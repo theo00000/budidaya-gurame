@@ -54,7 +54,14 @@ export const ModelName = {
   Pengguna: 'Pengguna',
   Usaha: 'Usaha',
   Kolam: 'Kolam',
-  SiklusBudidaya: 'SiklusBudidaya'
+  SiklusBudidaya: 'SiklusBudidaya',
+  Kas: 'Kas',
+  Anggaran: 'Anggaran',
+  PakanServer: 'PakanServer',
+  MutasiPakan: 'MutasiPakan',
+  PanenServer: 'PanenServer',
+  Operasi: 'Operasi',
+  ArsipLokal: 'ArsipLokal'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -133,12 +140,102 @@ export const SiklusBudidayaScalarFieldEnum = {
 export type SiklusBudidayaScalarFieldEnum = (typeof SiklusBudidayaScalarFieldEnum)[keyof typeof SiklusBudidayaScalarFieldEnum]
 
 
+export const KasScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  tanggal: 'tanggal',
+  nominal: 'nominal',
+  kategori: 'kategori',
+  keterangan: 'keterangan',
+  panenId: 'panenId',
+  createdAt: 'createdAt'
+} as const
+
+export type KasScalarFieldEnum = (typeof KasScalarFieldEnum)[keyof typeof KasScalarFieldEnum]
+
+
+export const AnggaranScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  nama: 'nama',
+  nominal: 'nominal'
+} as const
+
+export type AnggaranScalarFieldEnum = (typeof AnggaranScalarFieldEnum)[keyof typeof AnggaranScalarFieldEnum]
+
+
+export const PakanServerScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  nama: 'nama',
+  satuan: 'satuan',
+  jumlah: 'jumlah'
+} as const
+
+export type PakanServerScalarFieldEnum = (typeof PakanServerScalarFieldEnum)[keyof typeof PakanServerScalarFieldEnum]
+
+
+export const MutasiPakanScalarFieldEnum = {
+  id: 'id',
+  pakanId: 'pakanId',
+  siklusId: 'siklusId',
+  tanggal: 'tanggal',
+  jumlah: 'jumlah',
+  keterangan: 'keterangan',
+  createdAt: 'createdAt'
+} as const
+
+export type MutasiPakanScalarFieldEnum = (typeof MutasiPakanScalarFieldEnum)[keyof typeof MutasiPakanScalarFieldEnum]
+
+
+export const PanenServerScalarFieldEnum = {
+  id: 'id',
+  siklusId: 'siklusId',
+  tanggal: 'tanggal',
+  beratKg: 'beratKg',
+  hargaPerKg: 'hargaPerKg',
+  total: 'total',
+  ekor: 'ekor',
+  createdAt: 'createdAt'
+} as const
+
+export type PanenServerScalarFieldEnum = (typeof PanenServerScalarFieldEnum)[keyof typeof PanenServerScalarFieldEnum]
+
+
+export const OperasiScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  tipe: 'tipe',
+  keterangan: 'keterangan',
+  createdAt: 'createdAt'
+} as const
+
+export type OperasiScalarFieldEnum = (typeof OperasiScalarFieldEnum)[keyof typeof OperasiScalarFieldEnum]
+
+
+export const ArsipLokalScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  data: 'data',
+  createdAt: 'createdAt'
+} as const
+
+export type ArsipLokalScalarFieldEnum = (typeof ArsipLokalScalarFieldEnum)[keyof typeof ArsipLokalScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -155,4 +252,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

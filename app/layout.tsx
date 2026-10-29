@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AppShell from "../components/layout/AppShell";
-import DbProvider from "../components/providers/DbProvider";
 
 export const metadata: Metadata = {
   title: "Gurame · Ruang Budidaya",
@@ -16,9 +15,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
-        <DbProvider>
-          <AppShell>{children}</AppShell>
-        </DbProvider>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

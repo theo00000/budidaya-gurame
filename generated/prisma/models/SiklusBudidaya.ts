@@ -304,6 +304,8 @@ export type SiklusBudidayaWhereInput = {
   catatan?: Prisma.StringNullableFilter<"SiklusBudidaya"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SiklusBudidaya"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SiklusBudidaya"> | Date | string
+  panen?: Prisma.PanenServerListRelationFilter
+  mutasiPakan?: Prisma.MutasiPakanListRelationFilter
   kolam?: Prisma.XOR<Prisma.KolamScalarRelationFilter, Prisma.KolamWhereInput>
 }
 
@@ -323,6 +325,8 @@ export type SiklusBudidayaOrderByWithRelationInput = {
   catatan?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  panen?: Prisma.PanenServerOrderByRelationAggregateInput
+  mutasiPakan?: Prisma.MutasiPakanOrderByRelationAggregateInput
   kolam?: Prisma.KolamOrderByWithRelationInput
 }
 
@@ -345,6 +349,8 @@ export type SiklusBudidayaWhereUniqueInput = Prisma.AtLeast<{
   catatan?: Prisma.StringNullableFilter<"SiklusBudidaya"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SiklusBudidaya"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SiklusBudidaya"> | Date | string
+  panen?: Prisma.PanenServerListRelationFilter
+  mutasiPakan?: Prisma.MutasiPakanListRelationFilter
   kolam?: Prisma.XOR<Prisma.KolamScalarRelationFilter, Prisma.KolamWhereInput>
 }, "id">
 
@@ -407,6 +413,8 @@ export type SiklusBudidayaCreateInput = {
   catatan?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  panen?: Prisma.PanenServerCreateNestedManyWithoutSiklusInput
+  mutasiPakan?: Prisma.MutasiPakanCreateNestedManyWithoutSiklusInput
   kolam: Prisma.KolamCreateNestedOneWithoutSiklusInput
 }
 
@@ -426,6 +434,8 @@ export type SiklusBudidayaUncheckedCreateInput = {
   catatan?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  panen?: Prisma.PanenServerUncheckedCreateNestedManyWithoutSiklusInput
+  mutasiPakan?: Prisma.MutasiPakanUncheckedCreateNestedManyWithoutSiklusInput
 }
 
 export type SiklusBudidayaUpdateInput = {
@@ -443,6 +453,8 @@ export type SiklusBudidayaUpdateInput = {
   catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panen?: Prisma.PanenServerUpdateManyWithoutSiklusNestedInput
+  mutasiPakan?: Prisma.MutasiPakanUpdateManyWithoutSiklusNestedInput
   kolam?: Prisma.KolamUpdateOneRequiredWithoutSiklusNestedInput
 }
 
@@ -462,6 +474,8 @@ export type SiklusBudidayaUncheckedUpdateInput = {
   catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panen?: Prisma.PanenServerUncheckedUpdateManyWithoutSiklusNestedInput
+  mutasiPakan?: Prisma.MutasiPakanUncheckedUpdateManyWithoutSiklusNestedInput
 }
 
 export type SiklusBudidayaCreateManyInput = {
@@ -593,6 +607,16 @@ export type SiklusBudidayaSumOrderByAggregateInput = {
   beratRataGram?: Prisma.SortOrder
 }
 
+export type SiklusBudidayaNullableScalarRelationFilter = {
+  is?: Prisma.SiklusBudidayaWhereInput | null
+  isNot?: Prisma.SiklusBudidayaWhereInput | null
+}
+
+export type SiklusBudidayaScalarRelationFilter = {
+  is?: Prisma.SiklusBudidayaWhereInput
+  isNot?: Prisma.SiklusBudidayaWhereInput
+}
+
 export type SiklusBudidayaCreateNestedManyWithoutKolamInput = {
   create?: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutKolamInput, Prisma.SiklusBudidayaUncheckedCreateWithoutKolamInput> | Prisma.SiklusBudidayaCreateWithoutKolamInput[] | Prisma.SiklusBudidayaUncheckedCreateWithoutKolamInput[]
   connectOrCreate?: Prisma.SiklusBudidayaCreateOrConnectWithoutKolamInput | Prisma.SiklusBudidayaCreateOrConnectWithoutKolamInput[]
@@ -651,6 +675,36 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type SiklusBudidayaCreateNestedOneWithoutMutasiPakanInput = {
+  create?: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutMutasiPakanInput, Prisma.SiklusBudidayaUncheckedCreateWithoutMutasiPakanInput>
+  connectOrCreate?: Prisma.SiklusBudidayaCreateOrConnectWithoutMutasiPakanInput
+  connect?: Prisma.SiklusBudidayaWhereUniqueInput
+}
+
+export type SiklusBudidayaUpdateOneWithoutMutasiPakanNestedInput = {
+  create?: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutMutasiPakanInput, Prisma.SiklusBudidayaUncheckedCreateWithoutMutasiPakanInput>
+  connectOrCreate?: Prisma.SiklusBudidayaCreateOrConnectWithoutMutasiPakanInput
+  upsert?: Prisma.SiklusBudidayaUpsertWithoutMutasiPakanInput
+  disconnect?: Prisma.SiklusBudidayaWhereInput | boolean
+  delete?: Prisma.SiklusBudidayaWhereInput | boolean
+  connect?: Prisma.SiklusBudidayaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SiklusBudidayaUpdateToOneWithWhereWithoutMutasiPakanInput, Prisma.SiklusBudidayaUpdateWithoutMutasiPakanInput>, Prisma.SiklusBudidayaUncheckedUpdateWithoutMutasiPakanInput>
+}
+
+export type SiklusBudidayaCreateNestedOneWithoutPanenInput = {
+  create?: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutPanenInput, Prisma.SiklusBudidayaUncheckedCreateWithoutPanenInput>
+  connectOrCreate?: Prisma.SiklusBudidayaCreateOrConnectWithoutPanenInput
+  connect?: Prisma.SiklusBudidayaWhereUniqueInput
+}
+
+export type SiklusBudidayaUpdateOneRequiredWithoutPanenNestedInput = {
+  create?: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutPanenInput, Prisma.SiklusBudidayaUncheckedCreateWithoutPanenInput>
+  connectOrCreate?: Prisma.SiklusBudidayaCreateOrConnectWithoutPanenInput
+  upsert?: Prisma.SiklusBudidayaUpsertWithoutPanenInput
+  connect?: Prisma.SiklusBudidayaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SiklusBudidayaUpdateToOneWithWhereWithoutPanenInput, Prisma.SiklusBudidayaUpdateWithoutPanenInput>, Prisma.SiklusBudidayaUncheckedUpdateWithoutPanenInput>
+}
+
 export type SiklusBudidayaCreateWithoutKolamInput = {
   id?: string
   nama: string
@@ -666,6 +720,8 @@ export type SiklusBudidayaCreateWithoutKolamInput = {
   catatan?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  panen?: Prisma.PanenServerCreateNestedManyWithoutSiklusInput
+  mutasiPakan?: Prisma.MutasiPakanCreateNestedManyWithoutSiklusInput
 }
 
 export type SiklusBudidayaUncheckedCreateWithoutKolamInput = {
@@ -683,6 +739,8 @@ export type SiklusBudidayaUncheckedCreateWithoutKolamInput = {
   catatan?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  panen?: Prisma.PanenServerUncheckedCreateNestedManyWithoutSiklusInput
+  mutasiPakan?: Prisma.MutasiPakanUncheckedCreateNestedManyWithoutSiklusInput
 }
 
 export type SiklusBudidayaCreateOrConnectWithoutKolamInput = {
@@ -732,6 +790,190 @@ export type SiklusBudidayaScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"SiklusBudidaya"> | Date | string
 }
 
+export type SiklusBudidayaCreateWithoutMutasiPakanInput = {
+  id?: string
+  nama: string
+  status?: $Enums.StatusSiklus
+  tanggalMulai?: Date | string | null
+  tanggalSelesai?: Date | string | null
+  jumlahAwal: number
+  jumlahTerkini: number
+  jumlahEstimasi?: boolean
+  beratRataGram?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: string | null
+  targetPanenSelesai?: string | null
+  catatan?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  panen?: Prisma.PanenServerCreateNestedManyWithoutSiklusInput
+  kolam: Prisma.KolamCreateNestedOneWithoutSiklusInput
+}
+
+export type SiklusBudidayaUncheckedCreateWithoutMutasiPakanInput = {
+  id?: string
+  kolamId: string
+  nama: string
+  status?: $Enums.StatusSiklus
+  tanggalMulai?: Date | string | null
+  tanggalSelesai?: Date | string | null
+  jumlahAwal: number
+  jumlahTerkini: number
+  jumlahEstimasi?: boolean
+  beratRataGram?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: string | null
+  targetPanenSelesai?: string | null
+  catatan?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  panen?: Prisma.PanenServerUncheckedCreateNestedManyWithoutSiklusInput
+}
+
+export type SiklusBudidayaCreateOrConnectWithoutMutasiPakanInput = {
+  where: Prisma.SiklusBudidayaWhereUniqueInput
+  create: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutMutasiPakanInput, Prisma.SiklusBudidayaUncheckedCreateWithoutMutasiPakanInput>
+}
+
+export type SiklusBudidayaUpsertWithoutMutasiPakanInput = {
+  update: Prisma.XOR<Prisma.SiklusBudidayaUpdateWithoutMutasiPakanInput, Prisma.SiklusBudidayaUncheckedUpdateWithoutMutasiPakanInput>
+  create: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutMutasiPakanInput, Prisma.SiklusBudidayaUncheckedCreateWithoutMutasiPakanInput>
+  where?: Prisma.SiklusBudidayaWhereInput
+}
+
+export type SiklusBudidayaUpdateToOneWithWhereWithoutMutasiPakanInput = {
+  where?: Prisma.SiklusBudidayaWhereInput
+  data: Prisma.XOR<Prisma.SiklusBudidayaUpdateWithoutMutasiPakanInput, Prisma.SiklusBudidayaUncheckedUpdateWithoutMutasiPakanInput>
+}
+
+export type SiklusBudidayaUpdateWithoutMutasiPakanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusSiklusFieldUpdateOperationsInput | $Enums.StatusSiklus
+  tanggalMulai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tanggalSelesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jumlahAwal?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahTerkini?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahEstimasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  beratRataGram?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPanenSelesai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panen?: Prisma.PanenServerUpdateManyWithoutSiklusNestedInput
+  kolam?: Prisma.KolamUpdateOneRequiredWithoutSiklusNestedInput
+}
+
+export type SiklusBudidayaUncheckedUpdateWithoutMutasiPakanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kolamId?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusSiklusFieldUpdateOperationsInput | $Enums.StatusSiklus
+  tanggalMulai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tanggalSelesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jumlahAwal?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahTerkini?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahEstimasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  beratRataGram?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPanenSelesai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panen?: Prisma.PanenServerUncheckedUpdateManyWithoutSiklusNestedInput
+}
+
+export type SiklusBudidayaCreateWithoutPanenInput = {
+  id?: string
+  nama: string
+  status?: $Enums.StatusSiklus
+  tanggalMulai?: Date | string | null
+  tanggalSelesai?: Date | string | null
+  jumlahAwal: number
+  jumlahTerkini: number
+  jumlahEstimasi?: boolean
+  beratRataGram?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: string | null
+  targetPanenSelesai?: string | null
+  catatan?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mutasiPakan?: Prisma.MutasiPakanCreateNestedManyWithoutSiklusInput
+  kolam: Prisma.KolamCreateNestedOneWithoutSiklusInput
+}
+
+export type SiklusBudidayaUncheckedCreateWithoutPanenInput = {
+  id?: string
+  kolamId: string
+  nama: string
+  status?: $Enums.StatusSiklus
+  tanggalMulai?: Date | string | null
+  tanggalSelesai?: Date | string | null
+  jumlahAwal: number
+  jumlahTerkini: number
+  jumlahEstimasi?: boolean
+  beratRataGram?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: string | null
+  targetPanenSelesai?: string | null
+  catatan?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mutasiPakan?: Prisma.MutasiPakanUncheckedCreateNestedManyWithoutSiklusInput
+}
+
+export type SiklusBudidayaCreateOrConnectWithoutPanenInput = {
+  where: Prisma.SiklusBudidayaWhereUniqueInput
+  create: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutPanenInput, Prisma.SiklusBudidayaUncheckedCreateWithoutPanenInput>
+}
+
+export type SiklusBudidayaUpsertWithoutPanenInput = {
+  update: Prisma.XOR<Prisma.SiklusBudidayaUpdateWithoutPanenInput, Prisma.SiklusBudidayaUncheckedUpdateWithoutPanenInput>
+  create: Prisma.XOR<Prisma.SiklusBudidayaCreateWithoutPanenInput, Prisma.SiklusBudidayaUncheckedCreateWithoutPanenInput>
+  where?: Prisma.SiklusBudidayaWhereInput
+}
+
+export type SiklusBudidayaUpdateToOneWithWhereWithoutPanenInput = {
+  where?: Prisma.SiklusBudidayaWhereInput
+  data: Prisma.XOR<Prisma.SiklusBudidayaUpdateWithoutPanenInput, Prisma.SiklusBudidayaUncheckedUpdateWithoutPanenInput>
+}
+
+export type SiklusBudidayaUpdateWithoutPanenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusSiklusFieldUpdateOperationsInput | $Enums.StatusSiklus
+  tanggalMulai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tanggalSelesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jumlahAwal?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahTerkini?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahEstimasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  beratRataGram?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPanenSelesai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mutasiPakan?: Prisma.MutasiPakanUpdateManyWithoutSiklusNestedInput
+  kolam?: Prisma.KolamUpdateOneRequiredWithoutSiklusNestedInput
+}
+
+export type SiklusBudidayaUncheckedUpdateWithoutPanenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kolamId?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusSiklusFieldUpdateOperationsInput | $Enums.StatusSiklus
+  tanggalMulai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tanggalSelesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jumlahAwal?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahTerkini?: Prisma.IntFieldUpdateOperationsInput | number
+  jumlahEstimasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  beratRataGram?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  targetPanenMulai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPanenSelesai?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mutasiPakan?: Prisma.MutasiPakanUncheckedUpdateManyWithoutSiklusNestedInput
+}
+
 export type SiklusBudidayaCreateManyKolamInput = {
   id?: string
   nama: string
@@ -764,6 +1006,8 @@ export type SiklusBudidayaUpdateWithoutKolamInput = {
   catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panen?: Prisma.PanenServerUpdateManyWithoutSiklusNestedInput
+  mutasiPakan?: Prisma.MutasiPakanUpdateManyWithoutSiklusNestedInput
 }
 
 export type SiklusBudidayaUncheckedUpdateWithoutKolamInput = {
@@ -781,6 +1025,8 @@ export type SiklusBudidayaUncheckedUpdateWithoutKolamInput = {
   catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panen?: Prisma.PanenServerUncheckedUpdateManyWithoutSiklusNestedInput
+  mutasiPakan?: Prisma.MutasiPakanUncheckedUpdateManyWithoutSiklusNestedInput
 }
 
 export type SiklusBudidayaUncheckedUpdateManyWithoutKolamInput = {
@@ -801,6 +1047,44 @@ export type SiklusBudidayaUncheckedUpdateManyWithoutKolamInput = {
 }
 
 
+/**
+ * Count Type SiklusBudidayaCountOutputType
+ */
+
+export type SiklusBudidayaCountOutputType = {
+  panen: number
+  mutasiPakan: number
+}
+
+export type SiklusBudidayaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  panen?: boolean | SiklusBudidayaCountOutputTypeCountPanenArgs
+  mutasiPakan?: boolean | SiklusBudidayaCountOutputTypeCountMutasiPakanArgs
+}
+
+/**
+ * SiklusBudidayaCountOutputType without action
+ */
+export type SiklusBudidayaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SiklusBudidayaCountOutputType
+   */
+  select?: Prisma.SiklusBudidayaCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SiklusBudidayaCountOutputType without action
+ */
+export type SiklusBudidayaCountOutputTypeCountPanenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PanenServerWhereInput
+}
+
+/**
+ * SiklusBudidayaCountOutputType without action
+ */
+export type SiklusBudidayaCountOutputTypeCountMutasiPakanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MutasiPakanWhereInput
+}
+
 
 export type SiklusBudidayaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -818,7 +1102,10 @@ export type SiklusBudidayaSelect<ExtArgs extends runtime.Types.Extensions.Intern
   catatan?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  panen?: boolean | Prisma.SiklusBudidaya$panenArgs<ExtArgs>
+  mutasiPakan?: boolean | Prisma.SiklusBudidaya$mutasiPakanArgs<ExtArgs>
   kolam?: boolean | Prisma.KolamDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.SiklusBudidayaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["siklusBudidaya"]>
 
 export type SiklusBudidayaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -879,7 +1166,10 @@ export type SiklusBudidayaSelectScalar = {
 
 export type SiklusBudidayaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kolamId" | "nama" | "status" | "tanggalMulai" | "tanggalSelesai" | "jumlahAwal" | "jumlahTerkini" | "jumlahEstimasi" | "beratRataGram" | "targetPanenMulai" | "targetPanenSelesai" | "catatan" | "createdAt" | "updatedAt", ExtArgs["result"]["siklusBudidaya"]>
 export type SiklusBudidayaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  panen?: boolean | Prisma.SiklusBudidaya$panenArgs<ExtArgs>
+  mutasiPakan?: boolean | Prisma.SiklusBudidaya$mutasiPakanArgs<ExtArgs>
   kolam?: boolean | Prisma.KolamDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.SiklusBudidayaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SiklusBudidayaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   kolam?: boolean | Prisma.KolamDefaultArgs<ExtArgs>
@@ -891,6 +1181,8 @@ export type SiklusBudidayaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $SiklusBudidayaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SiklusBudidaya"
   objects: {
+    panen: Prisma.$PanenServerPayload<ExtArgs>[]
+    mutasiPakan: Prisma.$MutasiPakanPayload<ExtArgs>[]
     kolam: Prisma.$KolamPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1303,6 +1595,8 @@ readonly fields: SiklusBudidayaFieldRefs;
  */
 export interface Prisma__SiklusBudidayaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  panen<T extends Prisma.SiklusBudidaya$panenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SiklusBudidaya$panenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PanenServerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mutasiPakan<T extends Prisma.SiklusBudidaya$mutasiPakanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SiklusBudidaya$mutasiPakanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MutasiPakanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kolam<T extends Prisma.KolamDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KolamDefaultArgs<ExtArgs>>): Prisma.Prisma__KolamClient<runtime.Types.Result.GetResult<Prisma.$KolamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1746,6 +2040,54 @@ export type SiklusBudidayaDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many SiklusBudidayas to delete.
    */
   limit?: number
+}
+
+/**
+ * SiklusBudidaya.panen
+ */
+export type SiklusBudidaya$panenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PanenServer
+   */
+  select?: Prisma.PanenServerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PanenServer
+   */
+  omit?: Prisma.PanenServerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PanenServerInclude<ExtArgs> | null
+  where?: Prisma.PanenServerWhereInput
+  orderBy?: Prisma.PanenServerOrderByWithRelationInput | Prisma.PanenServerOrderByWithRelationInput[]
+  cursor?: Prisma.PanenServerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PanenServerScalarFieldEnum | Prisma.PanenServerScalarFieldEnum[]
+}
+
+/**
+ * SiklusBudidaya.mutasiPakan
+ */
+export type SiklusBudidaya$mutasiPakanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MutasiPakan
+   */
+  select?: Prisma.MutasiPakanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MutasiPakan
+   */
+  omit?: Prisma.MutasiPakanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MutasiPakanInclude<ExtArgs> | null
+  where?: Prisma.MutasiPakanWhereInput
+  orderBy?: Prisma.MutasiPakanOrderByWithRelationInput | Prisma.MutasiPakanOrderByWithRelationInput[]
+  cursor?: Prisma.MutasiPakanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MutasiPakanScalarFieldEnum | Prisma.MutasiPakanScalarFieldEnum[]
 }
 
 /**

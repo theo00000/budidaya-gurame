@@ -32,6 +32,11 @@ model Usaha {
 
   pemilik Pengguna @relation(fields: [pemilikId], references: [id], onDelete: Restrict)
   kolam   Kolam[]
+  kas Kas[]
+  anggaran Anggaran[]
+  pakan PakanServer[]
+  operasi Operasi[]
+  arsip ArsipLokal?
 
   @@index([pemilikId])
 }
@@ -77,7 +82,88 @@ model SiklusBudidaya {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  panen PanenServer[]
+  mutasiPakan MutasiPakan[]
   kolam Kolam @relation(fields: [kolamId], references: [id], onDelete: Restrict)
 
   @@index([kolamId, status])
+}
+
+model Kas {
+  id String @id @default(cuid())
+  usahaId String
+  tanggal DateTime @db.Date
+  nominal Decimal @db.Decimal(18, 2)
+  kategori String
+  keterangan String
+  panenId String? @unique
+  createdAt DateTime @default(now())
+  usaha Usaha @relation(fields: [usahaId], references: [id], onDelete: Restrict)
+  panen PanenServer? @relation(fields: [panenId], references: [id], onDelete: Restrict)
+  @@index([usahaId, tanggal])
+}
+
+model Anggaran {
+  id String @id @default(cuid())
+  usahaId String
+  nama String
+  nominal Decimal @db.Decimal(18, 2)
+  usaha Usaha @relation(fields: [usahaId], references: [id], onDelete: Restrict)
+  @@unique([usahaId, nama])
+}
+
+model PakanServer {
+  id String @id @default(cuid())
+  usahaId String
+  nama String
+  satuan String
+  jumlah Decimal @default(0) @db.Decimal(14, 3)
+  usaha Usaha @relation(fields: [usahaId], references: [id], onDelete: Restrict)
+  mutasi MutasiPakan[]
+  @@unique([usahaId, nama])
+}
+
+model MutasiPakan {
+  id String @id @default(cuid())
+  pakanId String
+  siklusId String?
+  tanggal DateTime @db.Date
+  jumlah Decimal @db.Decimal(14, 3)
+  keterangan String
+  createdAt DateTime @default(now())
+  pakan PakanServer @relation(fields: [pakanId], references: [id], onDelete: Restrict)
+  siklus SiklusBudidaya? @relation(fields: [siklusId], references: [id], onDelete: Restrict)
+  @@index([pakanId, tanggal])
+}
+
+model PanenServer {
+  id String @id @default(cuid())
+  siklusId String
+  tanggal DateTime @db.Date
+  beratKg Decimal @db.Decimal(14, 3)
+  hargaPerKg Decimal @db.Decimal(18, 2)
+  total Decimal @db.Decimal(18, 2)
+  ekor Int
+  createdAt DateTime @default(now())
+  siklus SiklusBudidaya @relation(fields: [siklusId], references: [id], onDelete: Restrict)
+  kas Kas?
+  @@index([siklusId, tanggal])
+}
+
+model Operasi {
+  id String @id
+  usahaId String
+  tipe String
+  keterangan String
+  createdAt DateTime @default(now())
+  usaha Usaha @relation(fields: [usahaId], references: [id], onDelete: Restrict)
+  @@index([usahaId, createdAt])
+}
+
+model ArsipLokal {
+  id String @id @default(cuid())
+  usahaId String @unique
+  data Json
+  createdAt DateTime @default(now())
+  usaha Usaha @relation(fields: [usahaId], references: [id], onDelete: Restrict)
 }

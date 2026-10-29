@@ -127,7 +127,7 @@ export default function Sidebar() {
             </p>
 
             <p className="mt-2 text-[11px] leading-relaxed text-emerald-100/65">
-              Data tersimpan di browser ini. Ekspor cadangan secara berkala.
+              Data usaha tersimpan di server. Ekspor cadangan secara berkala.
             </p>
 
             <Link
@@ -141,11 +141,11 @@ export default function Sidebar() {
 
           <div className="mt-6 flex items-center gap-3 px-2">
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#d9eac8] text-sm font-semibold text-[#193e2d]">
-              W
+              G
             </div>
 
             <div>
-              <p className="text-xs font-medium text-white">Wesly</p>
+              <p className="text-xs font-medium text-white">Pengelola</p>
               <p className="mt-0.5 text-[10px] text-emerald-100/60">
                 Pengelola budidaya
               </p>

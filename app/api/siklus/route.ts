@@ -1,3 +1,5 @@
+import { mutate } from "@/lib/server/manage";
+import { InputError } from "@/lib/server/validation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
@@ -80,7 +82,10 @@ export async function POST(request: Request) {
             jumlahAwal <= 0 ||
             jumlahAwal > 2_147_483_647
         ) {
-            return json({ message: "Jumlah ikan harus bilangan bulat positif." }, 400);
+            return json(
+                { message: "Jumlah ikan harus bilangan bulat positif." },
+                400,
+            );
         }
 
         const mulai = input.targetPanenMulai ?? null;
@@ -93,7 +98,9 @@ export async function POST(request: Request) {
                 (typeof bulan !== "string" || !formatBulan.test(bulan))
             ) {
                 return json(
-                    { message: "Target panen harus berformat YYYY-MM, misalnya 2026-12." },
+                    {
+                        message: "Target panen harus berformat YYYY-MM, misalnya 2026-12.",
+                    },
                     400,
                 );
             }
@@ -107,10 +114,7 @@ export async function POST(request: Request) {
             targetPanenSelesai &&
             (!targetPanenMulai || targetPanenSelesai < targetPanenMulai)
         ) {
-            return json(
-                { message: "Rentang target panen tidak valid." },
-                400,
-            );
+            return json({ message: "Rentang target panen tidak valid." }, 400);
         }
 
         if (
@@ -121,9 +125,7 @@ export async function POST(request: Request) {
         }
 
         const catatan =
-            typeof input.catatan === "string"
-                ? input.catatan.trim() || null
-                : null;
+            typeof input.catatan === "string" ? input.catatan.trim() || null : null;
 
         const kolam = await prisma.kolam.findFirst({
             where: {
@@ -131,7 +133,7 @@ export async function POST(request: Request) {
                 diarsipkanPada: null,
                 usaha: { pemilikId: session.user.id },
             },
-            select: { id: true },
+            select: { id: true, usahaId: true },
         });
 
         if (!kolam) {
@@ -147,34 +149,28 @@ export async function POST(request: Request) {
         });
 
         if (aktif) {
-            return json(
-                { message: "Kolam ini sudah memiliki siklus aktif." },
-                409,
-            );
+            return json({ message: "Kolam ini sudah memiliki siklus aktif." }, 409);
         }
 
-        const siklus = await prisma.siklusBudidaya.create({
-            data: {
-                nama,
-                status: "AKTIF",
-                jumlahAwal,
-                jumlahTerkini: jumlahAwal,
-                jumlahEstimasi: input.jumlahEstimasi,
-                targetPanenMulai,
-                targetPanenSelesai,
-                catatan,
-                kolam: {
-                    connect: {
-                        id: kolam.id,
-                        diarsipkanPada: null,
-                        usaha: { pemilikId: session.user.id },
-                    },
-                },
-            },
+        await mutate(session.user.id, {
+            tipe: "siklus",
+            usahaId: kolam.usahaId,
+            kolamId,
+            nama,
+            jumlah: jumlahAwal,
+            estimasi: input.jumlahEstimasi,
+            targetMulai: targetPanenMulai,
+            targetSelesai: targetPanenSelesai,
+            catatan,
+            requestId: crypto.randomUUID(),
         });
-
+        const siklus = await prisma.siklusBudidaya.findFirst({
+            where: { kolamId, status: "AKTIF" },
+        });
         return json({ siklus }, 201);
     } catch (error) {
+        if (error instanceof InputError)
+            return json({ message: error.message }, 400);
         // Indeks unik database juga melindungi dari dua request bersamaan.
         if (
             error instanceof Prisma.PrismaClientKnownRequestError &&

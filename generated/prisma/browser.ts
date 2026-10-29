@@ -37,3 +37,38 @@ export type Kolam = Prisma.KolamModel
  * 
  */
 export type SiklusBudidaya = Prisma.SiklusBudidayaModel
+/**
+ * Model Kas
+ * 
+ */
+export type Kas = Prisma.KasModel
+/**
+ * Model Anggaran
+ * 
+ */
+export type Anggaran = Prisma.AnggaranModel
+/**
+ * Model PakanServer
+ * 
+ */
+export type PakanServer = Prisma.PakanServerModel
+/**
+ * Model MutasiPakan
+ * 
+ */
+export type MutasiPakan = Prisma.MutasiPakanModel
+/**
+ * Model PanenServer
+ * 
+ */
+export type PanenServer = Prisma.PanenServerModel
+/**
+ * Model Operasi
+ * 
+ */
+export type Operasi = Prisma.OperasiModel
+/**
+ * Model ArsipLokal
+ * 
+ */
+export type ArsipLokal = Prisma.ArsipLokalModel

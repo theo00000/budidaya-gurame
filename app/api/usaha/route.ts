@@ -100,7 +100,10 @@ export async function POST(request: Request) {
         });
 
         if (!pengguna) {
-            return json({ message: "Akun tidak ditemukan. Silakan login ulang." }, 401);
+            return json(
+                { message: "Akun tidak ditemukan. Silakan login ulang." },
+                401,
+            );
         }
 
         const usaha = await prisma.usaha.create({
