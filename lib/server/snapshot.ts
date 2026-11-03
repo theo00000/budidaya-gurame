@@ -39,9 +39,28 @@ export async function snapshot(userId: string) {
                     }),
                     tx.arsipLokal.findMany({ where: { usahaId: { in: ids } } }),
                 ]);
+            const panenHistoris = await tx.panenHistoris.findMany({
+                where: {
+                    usahaId: { in: ids },
+                },
+                orderBy: [
+                    { tanggal: "desc" },
+                    { createdAt: "desc" },
+                ],
+            });
+            const pemindahanHistoris = await tx.pemindahanHistoris.findMany({
+                where: {
+                    usahaId: { in: ids },
+                },
+                orderBy: {
+                    createdAt: "desc",
+                },
+            });
             return {
                 versi: 2,
+                panenHistoris,
                 usaha,
+                pemindahanHistoris,
                 kolam,
                 kas,
                 anggaran,
@@ -62,6 +81,19 @@ export type Snapshot = Awaited<ReturnType<typeof snapshot>>;
 // Dates and Decimal instances cross the client boundary as JSON strings.
 export type ClientSnapshot = {
     versi: number;
+    panenHistoris: {
+        id: string;
+        usahaId: string;
+        kolamId: string;
+        referensi: string;
+        tanggal: string;
+        beratKg: string;
+        hargaPerKg: string;
+        total: string;
+        jumlahTebar: number | null;
+        ekorPanen: number | null;
+        catatan: string | null;
+    }[];
     usaha: { id: string; nama: string }[];
     kolam: {
         id: string;
@@ -119,5 +151,18 @@ export type ClientSnapshot = {
         keterangan: string;
         createdAt: string;
     }[];
+    pemindahanHistoris: {
+        id: string;
+        usahaId: string;
+        kolamAsalId: string;
+        kolamTujuanId: string;
+        tanggal: string | null;
+        jumlahEkor: number;
+        jumlahEstimasi: boolean;
+        catatan: string | null;
+        createdAt: string;
+    }[];
+    panenId: string | null;
+    panenHistorisId: string | null;
     arsip: { id: string; usahaId: string; createdAt: string; data: unknown }[];
 };

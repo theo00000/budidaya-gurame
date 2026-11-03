@@ -98,6 +98,7 @@ export default function Dashboard({
   const panen = data.panen.filter((p) =>
     semuaSiklus.some((s) => s.id === p.siklusId),
   );
+  const panenHistoris = data.panenHistoris.filter((p) => p.usahaId === usahaId);
   const saldo = kas.reduce((a, k) => a + Number(k.nominal), 0),
     allocated = alokasi.reduce((a, k) => a + Number(k.nominal), 0);
   const operasi = data.operasi.filter((o) => o.usahaId === usahaId),
@@ -199,11 +200,13 @@ export default function Dashboard({
                 {[
                   ["Kas tersedia", rupiah(saldo)],
                   [
-                    "Penjualan tercatat",
+                    "Nilai panen tercatat",
                     rupiah(
-                      kas
-                        .filter((k) => k.kategori === "penjualan")
-                        .reduce((a, k) => a + Number(k.nominal), 0),
+                      panen.reduce((total, p) => total + Number(p.total), 0) +
+                        panenHistoris.reduce(
+                          (total, p) => total + Number(p.total),
+                          0,
+                        ),
                     ),
                   ],
                   [
@@ -211,8 +214,14 @@ export default function Dashboard({
                     `${num(siklus.reduce((a, s) => a + s.jumlahTerkini, 0))} ekor${siklus.some((s) => s.jumlahEstimasi) ? " (estimasi)" : ""}`,
                   ],
                   [
-                    "Panen di aplikasi",
-                    `${num(panen.reduce((a, p) => a + Number(p.beratKg), 0))} kg`,
+                    "Total panen tercatat",
+                    `${num(
+                      panen.reduce((total, p) => total + Number(p.beratKg), 0) +
+                        panenHistoris.reduce(
+                          (total, p) => total + Number(p.beratKg),
+                          0,
+                        ),
+                    )} kg`,
                   ],
                 ].map(([label, value]) => (
                   <Card key={label}>
@@ -224,8 +233,9 @@ export default function Dashboard({
                 ))}
               </div>
               <p className="text-xs text-gray-500">
-                Penjualan bukan laba bersih. Riwayat panen sebelum migrasi
-                tersedia di arsip cadangan; tidak ditambahkan lagi ke kas.
+                Nilai panen bukan laba bersih. Kas tersedia dihitung dari
+                transaksi yang tercatat, termasuk transaksi panen yang sudah
+                dihubungkan.
               </p>
               <div className="grid gap-4 lg:grid-cols-2">
                 <Card>
@@ -293,7 +303,184 @@ export default function Dashboard({
           )}
           {tab === "kolam" && (
             <>
+              {form(
+                "+ Catat ikan yang sudah dipindahkan",
+                "catatPemindahanSebelumnya",
+                [
+                  {
+                    name: "kolamAsalId",
+                    label: "Dari kolam",
+                    options: data.kolam
+                      .filter((k) => k.usahaId === usahaId)
+                      .map((k) => ({
+                        value: k.id,
+                        label: k.nama,
+                      })),
+                  },
+                  {
+                    name: "kolamTujuanId",
+                    label: "Ke kolam",
+                    options: data.kolam
+                      .filter((k) => k.usahaId === usahaId)
+                      .map((k) => ({
+                        value: k.id,
+                        label: k.nama,
+                      })),
+                  },
+                  {
+                    name: "jumlahEkor",
+                    label: "Jumlah ikan yang dipindahkan",
+                    type: "number",
+                    min: "1",
+                    step: "1",
+                  },
+                  {
+                    name: "jumlahEstimasi",
+                    label: "Jumlah ini perkiraan",
+                    type: "checkbox",
+                  },
+                  {
+                    name: "tanggal",
+                    label: "Tanggal pemindahan",
+                    type: "date",
+                    max: today,
+                    required: false,
+                    hint: "Kosongkan jika lupa tanggalnya.",
+                  },
+                  {
+                    name: "catatan",
+                    label: "Catatan",
+                    required: false,
+                  },
+                ],
+                {},
+                "Untuk ikan yang sudah dipindahkan. Jumlah ikan saat ini tidak berubah.",
+              )}
+              <Card>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-semibold text-emerald-950">
+                      Riwayat pindah ikan
+                    </h2>
+                    <p className="mt-1 text-sm text-gray-500">
+                      Catatan ikan yang sudah dipindahkan antarkolam.
+                    </p>
+                  </div>
+                </div>
+
+                {data.pemindahanHistoris.filter((p) => p.usahaId === usahaId)
+                  .length === 0 ? (
+                  <div className="mt-5 rounded-2xl bg-gray-50 p-5 text-sm text-gray-600">
+                    Belum ada pemindahan yang dicatat.
+                  </div>
+                ) : (
+                  <div className="mt-5 space-y-3">
+                    {data.pemindahanHistoris
+                      .filter((p) => p.usahaId === usahaId)
+                      .map((p) => {
+                        const asal =
+                          data.kolam.find((k) => k.id === p.kolamAsalId)
+                            ?.nama ?? "Kolam tidak ditemukan";
+
+                        const tujuan =
+                          data.kolam.find((k) => k.id === p.kolamTujuanId)
+                            ?.nama ?? "Kolam tidak ditemukan";
+
+                        return (
+                          <article
+                            key={p.id}
+                            className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4"
+                          >
+                            <div className="flex flex-wrap items-start justify-between gap-3">
+                              <div>
+                                <p className="font-semibold text-emerald-950">
+                                  {asal} → {tujuan}
+                                </p>
+
+                                <p className="mt-1 text-sm text-gray-500">
+                                  {p.tanggal
+                                    ? day(p.tanggal)
+                                    : "Tanggal belum diketahui"}
+                                </p>
+                              </div>
+
+                              <span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-emerald-800">
+                                {num(p.jumlahEkor)} ekor
+                                {p.jumlahEstimasi ? " · perkiraan" : ""}
+                              </span>
+                            </div>
+
+                            {p.catatan && (
+                              <p className="mt-3 text-sm leading-6 text-gray-600">
+                                {p.catatan}
+                              </p>
+                            )}
+                          </article>
+                        );
+                      })}
+                  </div>
+                )}
+              </Card>
               {form("+ Tambah kolam", "kolam", [nama])}
+              {form(
+                "+ Catat panen sebelumnya",
+                "panenHistoris",
+                [
+                  {
+                    name: "kolamId",
+                    label: "Kolam asal",
+                    options: kolam.map((k) => ({
+                      value: k.id,
+                      label: k.nama,
+                    })),
+                  },
+                  {
+                    name: "referensi",
+                    label: "Nomor nota atau referensi",
+                    hint: "Gunakan referensi berbeda untuk setiap panen.",
+                  },
+                  tanggal,
+                  {
+                    name: "beratKg",
+                    label: "Berat panen (kg)",
+                    type: "number",
+                    min: "0.001",
+                    step: "0.001",
+                  },
+                  {
+                    name: "hargaPerKg",
+                    label: "Harga per kg (Rp)",
+                    type: "number",
+                    min: "0.01",
+                    step: "0.01",
+                  },
+                  {
+                    name: "jumlahTebar",
+                    label: "Jumlah awal ikan (ekor)",
+                    type: "number",
+                    min: "1",
+                    step: "1",
+                    required: false,
+                    hint: "Kosongkan jika belum diketahui.",
+                  },
+                  {
+                    name: "ekorPanen",
+                    label: "Jumlah ikan dipanen (ekor)",
+                    type: "number",
+                    min: "1",
+                    step: "1",
+                    required: false,
+                    hint: "Kosongkan jika belum diketahui.",
+                  },
+                  {
+                    name: "catatan",
+                    label: "Catatan",
+                    required: false,
+                  },
+                ],
+                {},
+                "Catatan ini tidak mengubah jumlah ikan aktif atau menambah saldo kas.",
+              )}
               <div className="grid gap-4 xl:grid-cols-2">
                 {kolam.map((k) => {
                   const s = k.siklus.find((s) => s.status === "AKTIF");
@@ -307,6 +494,19 @@ export default function Dashboard({
                       </div>
                       {s ? (
                         <div className="mt-5 space-y-4">
+                          {form(
+                            "Akhiri siklus: kolam sudah kosong",
+                            "akhiriSiklusKosong",
+                            [
+                              {
+                                name: "alasan",
+                                label: "Alasan",
+                                hint: "Contoh: sisa ikan dipindahkan ke Kolam 2.",
+                              },
+                            ],
+                            { siklusId: s.id },
+                            "Gunakan saat kolam sudah kosong. Aksi ini tidak menambah ikan ke kolam lain atau membuat transaksi kas.",
+                          )}
                           <div className="rounded-2xl bg-emerald-50 p-5">
                             <p className="text-xs">
                               {s.jumlahEstimasi
@@ -441,6 +641,148 @@ export default function Dashboard({
                   ])}
                 />
               </Card>
+              <Card>
+                <h2 className="mb-1 font-semibold">Panen sebelumnya</h2>
+
+                <p className="mb-4 text-sm text-gray-500">
+                  Catatan historis tidak mengubah jumlah ikan aktif atau saldo
+                  kas.
+                </p>
+
+                <div className="overflow-x-auto">
+                  <Table
+                    heads={[
+                      "Tanggal",
+                      "Referensi",
+                      "Kolam",
+                      "Tebar awal",
+                      "Ekor panen",
+                      "Berat",
+                      "Harga/kg",
+                      "Total",
+                    ]}
+                    rows={data.panenHistoris
+                      .filter((p) => p.usahaId === usahaId)
+                      .map((p) => [
+                        day(p.tanggal),
+                        p.referensi,
+                        data.kolam.find((k) => k.id === p.kolamId)?.nama ?? "—",
+                        p.jumlahTebar === null
+                          ? "Belum diketahui"
+                          : num(p.jumlahTebar),
+                        p.ekorPanen === null
+                          ? "Belum diketahui"
+                          : num(p.ekorPanen),
+                        `${num(p.beratKg)} kg`,
+                        rupiah(p.hargaPerKg),
+                        rupiah(p.total),
+                      ])}
+                  />
+                </div>
+              </Card>
+              {data.panenHistoris
+                .filter((p) => p.usahaId === usahaId)
+                .map((p) => (
+                  <ActionForm
+                    key={`koreksi-${p.id}`}
+                    title={`Koreksi jumlah ikan pada panen ${p.referensi}`}
+                    usahaId={usahaId}
+                    tipe="koreksiPanenHistoris"
+                    extra={{ panenHistorisId: p.id }}
+                    description="Kosongkan jumlah yang belum diketahui. Koreksi ini tidak mengubah ikan aktif atau kas."
+                    fields={[
+                      {
+                        name: "jumlahTebar",
+                        label: "Jumlah tebar awal",
+                        type: "number",
+                        min: "1",
+                        step: "1",
+                        required: false,
+                        value:
+                          p.jumlahTebar === null ? "" : String(p.jumlahTebar),
+                        hint: "Kosongkan jika belum diketahui.",
+                      },
+                      {
+                        name: "ekorPanen",
+                        label: "Jumlah ekor dipanen",
+                        type: "number",
+                        min: "1",
+                        step: "1",
+                        required: false,
+                        value: p.ekorPanen === null ? "" : String(p.ekorPanen),
+                        hint: "Kosongkan jika belum diketahui.",
+                      },
+                      {
+                        name: "alasan",
+                        label: "Alasan koreksi",
+                        hint: "Contoh: jumlah awal belum dapat dipastikan.",
+                      },
+                    ]}
+                  />
+                ))}
+              {data.panenHistoris
+                .filter((p) => p.usahaId === usahaId)
+                .map((p) => {
+                  const transaksiTerhubung = kas.find(
+                    (k) => k.panenHistorisId === p.id,
+                  );
+
+                  if (transaksiTerhubung) {
+                    return (
+                      <Card key={p.id}>
+                        <p className="font-semibold">
+                          Panen {p.referensi} sudah terhubung ke kas
+                        </p>
+                        <p className="mt-2 text-sm text-gray-600">
+                          {transaksiTerhubung.keterangan} ·{" "}
+                          {rupiah(transaksiTerhubung.nominal)}
+                        </p>
+                      </Card>
+                    );
+                  }
+
+                  const pilihanKas = kas
+                    .filter(
+                      (k) =>
+                        Number(k.nominal) > 0 &&
+                        !k.panenId &&
+                        !k.panenHistorisId &&
+                        Number(k.nominal) === Number(p.total),
+                    )
+                    .map((k) => ({
+                      value: k.id,
+                      label: `${day(k.tanggal)} · ${k.keterangan} · ${rupiah(k.nominal)}`,
+                    }));
+
+                  return (
+                    <div key={p.id}>
+                      {pilihanKas.length === 0 ? (
+                        <Card>
+                          <p className="text-sm text-gray-600">
+                            Belum ada transaksi kas yang cocok untuk panen{" "}
+                            <strong>{p.referensi}</strong> senilai{" "}
+                            {rupiah(p.total)}.
+                          </p>
+                        </Card>
+                      ) : (
+                        <ActionForm
+                          title={`Hubungkan kas untuk panen ${p.referensi}`}
+                          usahaId={usahaId}
+                          tipe="hubungkanKasHistoris"
+                          extra={{ panenHistorisId: p.id }}
+                          description="Pilih transaksi yang berasal dari panen ini. Saldo kas tidak akan bertambah."
+                          fields={[
+                            {
+                              name: "kasId",
+                              label: "Transaksi kas masuk",
+                              options: pilihanKas,
+                            },
+                          ]}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
             </>
           )}
           {tab === "keuangan" && (

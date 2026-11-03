@@ -266,6 +266,9 @@ export type KolamWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Kolam"> | Date | string
   usaha?: Prisma.XOR<Prisma.UsahaScalarRelationFilter, Prisma.UsahaWhereInput>
   siklus?: Prisma.SiklusBudidayaListRelationFilter
+  panenHistoris?: Prisma.PanenHistorisListRelationFilter
+  pemindahanKeluar?: Prisma.PemindahanHistorisListRelationFilter
+  pemindahanMasuk?: Prisma.PemindahanHistorisListRelationFilter
 }
 
 export type KolamOrderByWithRelationInput = {
@@ -281,6 +284,9 @@ export type KolamOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   usaha?: Prisma.UsahaOrderByWithRelationInput
   siklus?: Prisma.SiklusBudidayaOrderByRelationAggregateInput
+  panenHistoris?: Prisma.PanenHistorisOrderByRelationAggregateInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisOrderByRelationAggregateInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisOrderByRelationAggregateInput
 }
 
 export type KolamWhereUniqueInput = Prisma.AtLeast<{
@@ -300,6 +306,9 @@ export type KolamWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Kolam"> | Date | string
   usaha?: Prisma.XOR<Prisma.UsahaScalarRelationFilter, Prisma.UsahaWhereInput>
   siklus?: Prisma.SiklusBudidayaListRelationFilter
+  panenHistoris?: Prisma.PanenHistorisListRelationFilter
+  pemindahanKeluar?: Prisma.PemindahanHistorisListRelationFilter
+  pemindahanMasuk?: Prisma.PemindahanHistorisListRelationFilter
 }, "id" | "usahaId_nama">
 
 export type KolamOrderByWithAggregationInput = {
@@ -348,6 +357,9 @@ export type KolamCreateInput = {
   updatedAt?: Date | string
   usaha: Prisma.UsahaCreateNestedOneWithoutKolamInput
   siklus?: Prisma.SiklusBudidayaCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamTujuanInput
 }
 
 export type KolamUncheckedCreateInput = {
@@ -362,6 +374,9 @@ export type KolamUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   siklus?: Prisma.SiklusBudidayaUncheckedCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamTujuanInput
 }
 
 export type KolamUpdateInput = {
@@ -376,6 +391,9 @@ export type KolamUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usaha?: Prisma.UsahaUpdateOneRequiredWithoutKolamNestedInput
   siklus?: Prisma.SiklusBudidayaUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUpdateManyWithoutKolamTujuanNestedInput
 }
 
 export type KolamUncheckedUpdateInput = {
@@ -390,6 +408,9 @@ export type KolamUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siklus?: Prisma.SiklusBudidayaUncheckedUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamTujuanNestedInput
 }
 
 export type KolamCreateManyInput = {
@@ -569,6 +590,48 @@ export type KolamUpdateOneRequiredWithoutSiklusNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.KolamUpdateToOneWithWhereWithoutSiklusInput, Prisma.KolamUpdateWithoutSiklusInput>, Prisma.KolamUncheckedUpdateWithoutSiklusInput>
 }
 
+export type KolamCreateNestedOneWithoutPanenHistorisInput = {
+  create?: Prisma.XOR<Prisma.KolamCreateWithoutPanenHistorisInput, Prisma.KolamUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.KolamCreateOrConnectWithoutPanenHistorisInput
+  connect?: Prisma.KolamWhereUniqueInput
+}
+
+export type KolamUpdateOneRequiredWithoutPanenHistorisNestedInput = {
+  create?: Prisma.XOR<Prisma.KolamCreateWithoutPanenHistorisInput, Prisma.KolamUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.KolamCreateOrConnectWithoutPanenHistorisInput
+  upsert?: Prisma.KolamUpsertWithoutPanenHistorisInput
+  connect?: Prisma.KolamWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KolamUpdateToOneWithWhereWithoutPanenHistorisInput, Prisma.KolamUpdateWithoutPanenHistorisInput>, Prisma.KolamUncheckedUpdateWithoutPanenHistorisInput>
+}
+
+export type KolamCreateNestedOneWithoutPemindahanKeluarInput = {
+  create?: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanKeluarInput, Prisma.KolamUncheckedCreateWithoutPemindahanKeluarInput>
+  connectOrCreate?: Prisma.KolamCreateOrConnectWithoutPemindahanKeluarInput
+  connect?: Prisma.KolamWhereUniqueInput
+}
+
+export type KolamCreateNestedOneWithoutPemindahanMasukInput = {
+  create?: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanMasukInput, Prisma.KolamUncheckedCreateWithoutPemindahanMasukInput>
+  connectOrCreate?: Prisma.KolamCreateOrConnectWithoutPemindahanMasukInput
+  connect?: Prisma.KolamWhereUniqueInput
+}
+
+export type KolamUpdateOneRequiredWithoutPemindahanKeluarNestedInput = {
+  create?: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanKeluarInput, Prisma.KolamUncheckedCreateWithoutPemindahanKeluarInput>
+  connectOrCreate?: Prisma.KolamCreateOrConnectWithoutPemindahanKeluarInput
+  upsert?: Prisma.KolamUpsertWithoutPemindahanKeluarInput
+  connect?: Prisma.KolamWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KolamUpdateToOneWithWhereWithoutPemindahanKeluarInput, Prisma.KolamUpdateWithoutPemindahanKeluarInput>, Prisma.KolamUncheckedUpdateWithoutPemindahanKeluarInput>
+}
+
+export type KolamUpdateOneRequiredWithoutPemindahanMasukNestedInput = {
+  create?: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanMasukInput, Prisma.KolamUncheckedCreateWithoutPemindahanMasukInput>
+  connectOrCreate?: Prisma.KolamCreateOrConnectWithoutPemindahanMasukInput
+  upsert?: Prisma.KolamUpsertWithoutPemindahanMasukInput
+  connect?: Prisma.KolamWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KolamUpdateToOneWithWhereWithoutPemindahanMasukInput, Prisma.KolamUpdateWithoutPemindahanMasukInput>, Prisma.KolamUncheckedUpdateWithoutPemindahanMasukInput>
+}
+
 export type KolamCreateWithoutUsahaInput = {
   id?: string
   nama: string
@@ -580,6 +643,9 @@ export type KolamCreateWithoutUsahaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   siklus?: Prisma.SiklusBudidayaCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamTujuanInput
 }
 
 export type KolamUncheckedCreateWithoutUsahaInput = {
@@ -593,6 +659,9 @@ export type KolamUncheckedCreateWithoutUsahaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   siklus?: Prisma.SiklusBudidayaUncheckedCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamTujuanInput
 }
 
 export type KolamCreateOrConnectWithoutUsahaInput = {
@@ -648,6 +717,9 @@ export type KolamCreateWithoutSiklusInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   usaha: Prisma.UsahaCreateNestedOneWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamTujuanInput
 }
 
 export type KolamUncheckedCreateWithoutSiklusInput = {
@@ -661,6 +733,9 @@ export type KolamUncheckedCreateWithoutSiklusInput = {
   diarsipkanPada?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamTujuanInput
 }
 
 export type KolamCreateOrConnectWithoutSiklusInput = {
@@ -690,6 +765,9 @@ export type KolamUpdateWithoutSiklusInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usaha?: Prisma.UsahaUpdateOneRequiredWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUpdateManyWithoutKolamTujuanNestedInput
 }
 
 export type KolamUncheckedUpdateWithoutSiklusInput = {
@@ -703,6 +781,249 @@ export type KolamUncheckedUpdateWithoutSiklusInput = {
   diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamTujuanNestedInput
+}
+
+export type KolamCreateWithoutPanenHistorisInput = {
+  id?: string
+  nama: string
+  panjangMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: string | null
+  diarsipkanPada?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usaha: Prisma.UsahaCreateNestedOneWithoutKolamInput
+  siklus?: Prisma.SiklusBudidayaCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamTujuanInput
+}
+
+export type KolamUncheckedCreateWithoutPanenHistorisInput = {
+  id?: string
+  usahaId: string
+  nama: string
+  panjangMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: string | null
+  diarsipkanPada?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  siklus?: Prisma.SiklusBudidayaUncheckedCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamAsalInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamTujuanInput
+}
+
+export type KolamCreateOrConnectWithoutPanenHistorisInput = {
+  where: Prisma.KolamWhereUniqueInput
+  create: Prisma.XOR<Prisma.KolamCreateWithoutPanenHistorisInput, Prisma.KolamUncheckedCreateWithoutPanenHistorisInput>
+}
+
+export type KolamUpsertWithoutPanenHistorisInput = {
+  update: Prisma.XOR<Prisma.KolamUpdateWithoutPanenHistorisInput, Prisma.KolamUncheckedUpdateWithoutPanenHistorisInput>
+  create: Prisma.XOR<Prisma.KolamCreateWithoutPanenHistorisInput, Prisma.KolamUncheckedCreateWithoutPanenHistorisInput>
+  where?: Prisma.KolamWhereInput
+}
+
+export type KolamUpdateToOneWithWhereWithoutPanenHistorisInput = {
+  where?: Prisma.KolamWhereInput
+  data: Prisma.XOR<Prisma.KolamUpdateWithoutPanenHistorisInput, Prisma.KolamUncheckedUpdateWithoutPanenHistorisInput>
+}
+
+export type KolamUpdateWithoutPanenHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  panjangMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usaha?: Prisma.UsahaUpdateOneRequiredWithoutKolamNestedInput
+  siklus?: Prisma.SiklusBudidayaUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUpdateManyWithoutKolamTujuanNestedInput
+}
+
+export type KolamUncheckedUpdateWithoutPanenHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  usahaId?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  panjangMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  siklus?: Prisma.SiklusBudidayaUncheckedUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamTujuanNestedInput
+}
+
+export type KolamCreateWithoutPemindahanKeluarInput = {
+  id?: string
+  nama: string
+  panjangMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: string | null
+  diarsipkanPada?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usaha: Prisma.UsahaCreateNestedOneWithoutKolamInput
+  siklus?: Prisma.SiklusBudidayaCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutKolamInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamTujuanInput
+}
+
+export type KolamUncheckedCreateWithoutPemindahanKeluarInput = {
+  id?: string
+  usahaId: string
+  nama: string
+  panjangMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: string | null
+  diarsipkanPada?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  siklus?: Prisma.SiklusBudidayaUncheckedCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutKolamInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamTujuanInput
+}
+
+export type KolamCreateOrConnectWithoutPemindahanKeluarInput = {
+  where: Prisma.KolamWhereUniqueInput
+  create: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanKeluarInput, Prisma.KolamUncheckedCreateWithoutPemindahanKeluarInput>
+}
+
+export type KolamCreateWithoutPemindahanMasukInput = {
+  id?: string
+  nama: string
+  panjangMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: string | null
+  diarsipkanPada?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  usaha: Prisma.UsahaCreateNestedOneWithoutKolamInput
+  siklus?: Prisma.SiklusBudidayaCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisCreateNestedManyWithoutKolamAsalInput
+}
+
+export type KolamUncheckedCreateWithoutPemindahanMasukInput = {
+  id?: string
+  usahaId: string
+  nama: string
+  panjangMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: string | null
+  diarsipkanPada?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  siklus?: Prisma.SiklusBudidayaUncheckedCreateNestedManyWithoutKolamInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutKolamInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutKolamAsalInput
+}
+
+export type KolamCreateOrConnectWithoutPemindahanMasukInput = {
+  where: Prisma.KolamWhereUniqueInput
+  create: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanMasukInput, Prisma.KolamUncheckedCreateWithoutPemindahanMasukInput>
+}
+
+export type KolamUpsertWithoutPemindahanKeluarInput = {
+  update: Prisma.XOR<Prisma.KolamUpdateWithoutPemindahanKeluarInput, Prisma.KolamUncheckedUpdateWithoutPemindahanKeluarInput>
+  create: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanKeluarInput, Prisma.KolamUncheckedCreateWithoutPemindahanKeluarInput>
+  where?: Prisma.KolamWhereInput
+}
+
+export type KolamUpdateToOneWithWhereWithoutPemindahanKeluarInput = {
+  where?: Prisma.KolamWhereInput
+  data: Prisma.XOR<Prisma.KolamUpdateWithoutPemindahanKeluarInput, Prisma.KolamUncheckedUpdateWithoutPemindahanKeluarInput>
+}
+
+export type KolamUpdateWithoutPemindahanKeluarInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  panjangMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usaha?: Prisma.UsahaUpdateOneRequiredWithoutKolamNestedInput
+  siklus?: Prisma.SiklusBudidayaUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutKolamNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUpdateManyWithoutKolamTujuanNestedInput
+}
+
+export type KolamUncheckedUpdateWithoutPemindahanKeluarInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  usahaId?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  panjangMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  siklus?: Prisma.SiklusBudidayaUncheckedUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutKolamNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamTujuanNestedInput
+}
+
+export type KolamUpsertWithoutPemindahanMasukInput = {
+  update: Prisma.XOR<Prisma.KolamUpdateWithoutPemindahanMasukInput, Prisma.KolamUncheckedUpdateWithoutPemindahanMasukInput>
+  create: Prisma.XOR<Prisma.KolamCreateWithoutPemindahanMasukInput, Prisma.KolamUncheckedCreateWithoutPemindahanMasukInput>
+  where?: Prisma.KolamWhereInput
+}
+
+export type KolamUpdateToOneWithWhereWithoutPemindahanMasukInput = {
+  where?: Prisma.KolamWhereInput
+  data: Prisma.XOR<Prisma.KolamUpdateWithoutPemindahanMasukInput, Prisma.KolamUncheckedUpdateWithoutPemindahanMasukInput>
+}
+
+export type KolamUpdateWithoutPemindahanMasukInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  panjangMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usaha?: Prisma.UsahaUpdateOneRequiredWithoutKolamNestedInput
+  siklus?: Prisma.SiklusBudidayaUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUpdateManyWithoutKolamAsalNestedInput
+}
+
+export type KolamUncheckedUpdateWithoutPemindahanMasukInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  usahaId?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  panjangMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lebarMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  kedalamanMeter?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  catatan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diarsipkanPada?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  siklus?: Prisma.SiklusBudidayaUncheckedUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamAsalNestedInput
 }
 
 export type KolamCreateManyUsahaInput = {
@@ -728,6 +1049,9 @@ export type KolamUpdateWithoutUsahaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siklus?: Prisma.SiklusBudidayaUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUpdateManyWithoutKolamTujuanNestedInput
 }
 
 export type KolamUncheckedUpdateWithoutUsahaInput = {
@@ -741,6 +1065,9 @@ export type KolamUncheckedUpdateWithoutUsahaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siklus?: Prisma.SiklusBudidayaUncheckedUpdateManyWithoutKolamNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutKolamNestedInput
+  pemindahanKeluar?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamAsalNestedInput
+  pemindahanMasuk?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutKolamTujuanNestedInput
 }
 
 export type KolamUncheckedUpdateManyWithoutUsahaInput = {
@@ -762,10 +1089,16 @@ export type KolamUncheckedUpdateManyWithoutUsahaInput = {
 
 export type KolamCountOutputType = {
   siklus: number
+  panenHistoris: number
+  pemindahanKeluar: number
+  pemindahanMasuk: number
 }
 
 export type KolamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   siklus?: boolean | KolamCountOutputTypeCountSiklusArgs
+  panenHistoris?: boolean | KolamCountOutputTypeCountPanenHistorisArgs
+  pemindahanKeluar?: boolean | KolamCountOutputTypeCountPemindahanKeluarArgs
+  pemindahanMasuk?: boolean | KolamCountOutputTypeCountPemindahanMasukArgs
 }
 
 /**
@@ -785,6 +1118,27 @@ export type KolamCountOutputTypeCountSiklusArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.SiklusBudidayaWhereInput
 }
 
+/**
+ * KolamCountOutputType without action
+ */
+export type KolamCountOutputTypeCountPanenHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PanenHistorisWhereInput
+}
+
+/**
+ * KolamCountOutputType without action
+ */
+export type KolamCountOutputTypeCountPemindahanKeluarArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PemindahanHistorisWhereInput
+}
+
+/**
+ * KolamCountOutputType without action
+ */
+export type KolamCountOutputTypeCountPemindahanMasukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PemindahanHistorisWhereInput
+}
+
 
 export type KolamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -799,6 +1153,9 @@ export type KolamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   siklus?: boolean | Prisma.Kolam$siklusArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kolam$panenHistorisArgs<ExtArgs>
+  pemindahanKeluar?: boolean | Prisma.Kolam$pemindahanKeluarArgs<ExtArgs>
+  pemindahanMasuk?: boolean | Prisma.Kolam$pemindahanMasukArgs<ExtArgs>
   _count?: boolean | Prisma.KolamCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kolam"]>
 
@@ -847,6 +1204,9 @@ export type KolamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type KolamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   siklus?: boolean | Prisma.Kolam$siklusArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kolam$panenHistorisArgs<ExtArgs>
+  pemindahanKeluar?: boolean | Prisma.Kolam$pemindahanKeluarArgs<ExtArgs>
+  pemindahanMasuk?: boolean | Prisma.Kolam$pemindahanMasukArgs<ExtArgs>
   _count?: boolean | Prisma.KolamCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type KolamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -861,6 +1221,9 @@ export type $KolamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     usaha: Prisma.$UsahaPayload<ExtArgs>
     siklus: Prisma.$SiklusBudidayaPayload<ExtArgs>[]
+    panenHistoris: Prisma.$PanenHistorisPayload<ExtArgs>[]
+    pemindahanKeluar: Prisma.$PemindahanHistorisPayload<ExtArgs>[]
+    pemindahanMasuk: Prisma.$PemindahanHistorisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1269,6 +1632,9 @@ export interface Prisma__KolamClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   usaha<T extends Prisma.UsahaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsahaDefaultArgs<ExtArgs>>): Prisma.Prisma__UsahaClient<runtime.Types.Result.GetResult<Prisma.$UsahaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   siklus<T extends Prisma.Kolam$siklusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolam$siklusArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SiklusBudidayaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  panenHistoris<T extends Prisma.Kolam$panenHistorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolam$panenHistorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PanenHistorisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pemindahanKeluar<T extends Prisma.Kolam$pemindahanKeluarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolam$pemindahanKeluarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PemindahanHistorisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pemindahanMasuk<T extends Prisma.Kolam$pemindahanMasukArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kolam$pemindahanMasukArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PemindahanHistorisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1730,6 +2096,78 @@ export type Kolam$siklusArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.SiklusBudidayaScalarFieldEnum | Prisma.SiklusBudidayaScalarFieldEnum[]
+}
+
+/**
+ * Kolam.panenHistoris
+ */
+export type Kolam$panenHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PanenHistoris
+   */
+  select?: Prisma.PanenHistorisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PanenHistoris
+   */
+  omit?: Prisma.PanenHistorisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PanenHistorisInclude<ExtArgs> | null
+  where?: Prisma.PanenHistorisWhereInput
+  orderBy?: Prisma.PanenHistorisOrderByWithRelationInput | Prisma.PanenHistorisOrderByWithRelationInput[]
+  cursor?: Prisma.PanenHistorisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PanenHistorisScalarFieldEnum | Prisma.PanenHistorisScalarFieldEnum[]
+}
+
+/**
+ * Kolam.pemindahanKeluar
+ */
+export type Kolam$pemindahanKeluarArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PemindahanHistoris
+   */
+  select?: Prisma.PemindahanHistorisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PemindahanHistoris
+   */
+  omit?: Prisma.PemindahanHistorisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PemindahanHistorisInclude<ExtArgs> | null
+  where?: Prisma.PemindahanHistorisWhereInput
+  orderBy?: Prisma.PemindahanHistorisOrderByWithRelationInput | Prisma.PemindahanHistorisOrderByWithRelationInput[]
+  cursor?: Prisma.PemindahanHistorisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PemindahanHistorisScalarFieldEnum | Prisma.PemindahanHistorisScalarFieldEnum[]
+}
+
+/**
+ * Kolam.pemindahanMasuk
+ */
+export type Kolam$pemindahanMasukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PemindahanHistoris
+   */
+  select?: Prisma.PemindahanHistorisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PemindahanHistoris
+   */
+  omit?: Prisma.PemindahanHistorisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PemindahanHistorisInclude<ExtArgs> | null
+  where?: Prisma.PemindahanHistorisWhereInput
+  orderBy?: Prisma.PemindahanHistorisOrderByWithRelationInput | Prisma.PemindahanHistorisOrderByWithRelationInput[]
+  cursor?: Prisma.PemindahanHistorisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PemindahanHistorisScalarFieldEnum | Prisma.PemindahanHistorisScalarFieldEnum[]
 }
 
 /**

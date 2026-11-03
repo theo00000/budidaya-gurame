@@ -61,7 +61,9 @@ export const ModelName = {
   MutasiPakan: 'MutasiPakan',
   PanenServer: 'PanenServer',
   Operasi: 'Operasi',
-  ArsipLokal: 'ArsipLokal'
+  ArsipLokal: 'ArsipLokal',
+  PanenHistoris: 'PanenHistoris',
+  PemindahanHistoris: 'PemindahanHistoris'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -148,7 +150,8 @@ export const KasScalarFieldEnum = {
   kategori: 'kategori',
   keterangan: 'keterangan',
   panenId: 'panenId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  panenHistorisId: 'panenHistorisId'
 } as const
 
 export type KasScalarFieldEnum = (typeof KasScalarFieldEnum)[keyof typeof KasScalarFieldEnum]
@@ -221,6 +224,39 @@ export const ArsipLokalScalarFieldEnum = {
 } as const
 
 export type ArsipLokalScalarFieldEnum = (typeof ArsipLokalScalarFieldEnum)[keyof typeof ArsipLokalScalarFieldEnum]
+
+
+export const PanenHistorisScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  kolamId: 'kolamId',
+  referensi: 'referensi',
+  tanggal: 'tanggal',
+  beratKg: 'beratKg',
+  hargaPerKg: 'hargaPerKg',
+  total: 'total',
+  jumlahTebar: 'jumlahTebar',
+  ekorPanen: 'ekorPanen',
+  catatan: 'catatan',
+  createdAt: 'createdAt'
+} as const
+
+export type PanenHistorisScalarFieldEnum = (typeof PanenHistorisScalarFieldEnum)[keyof typeof PanenHistorisScalarFieldEnum]
+
+
+export const PemindahanHistorisScalarFieldEnum = {
+  id: 'id',
+  usahaId: 'usahaId',
+  kolamAsalId: 'kolamAsalId',
+  kolamTujuanId: 'kolamTujuanId',
+  tanggal: 'tanggal',
+  jumlahEkor: 'jumlahEkor',
+  jumlahEstimasi: 'jumlahEstimasi',
+  catatan: 'catatan',
+  createdAt: 'createdAt'
+} as const
+
+export type PemindahanHistorisScalarFieldEnum = (typeof PemindahanHistorisScalarFieldEnum)[keyof typeof PemindahanHistorisScalarFieldEnum]
 
 
 export const SortOrder = {

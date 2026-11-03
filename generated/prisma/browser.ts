@@ -72,3 +72,13 @@ export type Operasi = Prisma.OperasiModel
  * 
  */
 export type ArsipLokal = Prisma.ArsipLokalModel
+/**
+ * Model PanenHistoris
+ * 
+ */
+export type PanenHistoris = Prisma.PanenHistorisModel
+/**
+ * Model PemindahanHistoris
+ * 
+ */
+export type PemindahanHistoris = Prisma.PemindahanHistorisModel

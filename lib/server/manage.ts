@@ -65,7 +65,248 @@ export async function mutate(userId: string, input: Record<string, unknown>) {
                 return { message: "Permintaan ini sudah tersimpan." };
             }
             let note = tipe;
-            if (tipe === "kolam") {
+
+            if (tipe === "panenHistoris") {
+                const kolamId = text(input.kolamId, "Kolam");
+                const referensi = text(input.referensi, "Referensi", 100);
+                const tanggal = date(input.tanggal);
+
+                // Pastikan kolam milik usaha yang sedang dikelola.
+                const kolam = await tx.kolam.findFirst({
+                    where: {
+                        id: kolamId,
+                        usahaId,
+                    },
+                });
+
+                if (!kolam) {
+                    throw new InputError("Kolam tidak ditemukan.");
+                }
+
+                const sudahAda = await tx.panenHistoris.findUnique({
+                    where: {
+                        usahaId_referensi: {
+                            usahaId,
+                            referensi,
+                        },
+                    },
+                });
+
+                if (sudahAda) {
+                    throw new InputError(
+                        "Referensi panen sudah digunakan. Periksa catatan sebelumnya.",
+                    );
+                }
+
+                const beratKg = D(numberText(input.beratKg, "Berat panen", 3));
+                const hargaPerKg = D(numberText(input.hargaPerKg, "Harga per kg", 2));
+                const total = beratKg.mul(hargaPerKg).toDecimalPlaces(2);
+
+                if (total.lte(0) || total.gt("9999999999999999.99")) {
+                    throw new InputError("Total panen tidak valid.");
+                }
+
+                const jumlahTebar =
+                    input.jumlahTebar == null || input.jumlahTebar === ""
+                        ? null
+                        : integer(input.jumlahTebar, "Jumlah tebar");
+
+                const ekorPanen =
+                    input.ekorPanen == null || input.ekorPanen === ""
+                        ? null
+                        : integer(input.ekorPanen, "Ekor dipanen");
+
+                const catatan =
+                    typeof input.catatan === "string" && input.catatan.trim()
+                        ? text(input.catatan, "Catatan", 500)
+                        : null;
+
+                await tx.panenHistoris.create({
+                    data: {
+                        usahaId,
+                        kolamId,
+                        referensi,
+                        tanggal,
+                        beratKg,
+                        hargaPerKg,
+                        total,
+                        jumlahTebar,
+                        ekorPanen,
+                        catatan,
+                    },
+                });
+
+                note = `Panen historis ${kolam.nama}: ${referensi}`;
+            } else if (tipe === "hubungkanKasHistoris") {
+                const panenId = text(input.panenHistorisId, "Panen historis");
+                const kasId = text(input.kasId, "Transaksi kas");
+
+                // Panen dan transaksi harus sama-sama milik usaha yang dipilih.
+                const panenHistoris = await tx.panenHistoris.findFirst({
+                    where: {
+                        id: panenId,
+                        usahaId,
+                    },
+                });
+
+                if (!panenHistoris) {
+                    throw new InputError("Panen historis tidak ditemukan.");
+                }
+
+                const transaksiKas = await tx.kas.findFirst({
+                    where: {
+                        id: kasId,
+                        usahaId,
+                    },
+                });
+
+                if (!transaksiKas) {
+                    throw new InputError("Transaksi kas tidak ditemukan.");
+                }
+
+                if (transaksiKas.nominal.lte(0)) {
+                    throw new InputError("Pilih transaksi kas masuk.");
+                }
+
+                // Jangan gunakan transaksi yang sudah terhubung ke panen lain.
+                if (transaksiKas.panenId || transaksiKas.panenHistorisId) {
+                    throw new InputError(
+                        "Transaksi ini sudah terhubung ke catatan panen.",
+                    );
+                }
+
+                const kasPanen = await tx.kas.findUnique({
+                    where: {
+                        panenHistorisId: panenHistoris.id,
+                    },
+                });
+
+                if (kasPanen) {
+                    throw new InputError(
+                        "Panen historis ini sudah terhubung ke transaksi kas.",
+                    );
+                }
+
+                if (!transaksiKas.nominal.equals(panenHistoris.total)) {
+                    throw new InputError(
+                        "Nominal transaksi harus sama dengan total panen historis.",
+                    );
+                }
+
+                await tx.kas.update({
+                    where: { id: transaksiKas.id },
+                    data: { panenHistorisId: panenHistoris.id },
+                });
+
+                note = `Transaksi kas dihubungkan ke panen historis ${panenHistoris.referensi}`;
+            } else if (tipe === "akhiriSiklusKosong") {
+                const siklusId = text(input.siklusId, "Siklus");
+                const alasan = text(input.alasan, "Alasan", 200);
+
+                // cycle() memastikan siklus aktif dan kolamnya milik usaha ini.
+                const siklus = await cycle(tx, siklusId, usahaId);
+
+                await tx.siklusBudidaya.update({
+                    where: { id: siklus.id },
+                    data: {
+                        status: "SELESAI",
+                        jumlahTerkini: 0,
+                    },
+                });
+
+                note = `Siklus ${siklus.nama} diakhiri sebagai kolam kosong. Alasan: ${alasan}. Jumlah sebelumnya: ${siklus.jumlahTerkini} ekor.`;
+            } else if (tipe === "koreksiPanenHistoris") {
+                const panenId = text(input.panenHistorisId, "Panen historis");
+                const alasan = text(input.alasan, "Alasan koreksi", 200);
+
+                const panen = await tx.panenHistoris.findFirst({
+                    where: {
+                        id: panenId,
+                        usahaId,
+                    },
+                });
+
+                if (!panen) {
+                    throw new InputError("Panen historis tidak ditemukan.");
+                }
+
+                const jumlahTebar =
+                    input.jumlahTebar == null || input.jumlahTebar === ""
+                        ? null
+                        : integer(input.jumlahTebar, "Jumlah tebar");
+
+                const ekorPanen =
+                    input.ekorPanen == null || input.ekorPanen === ""
+                        ? null
+                        : integer(input.ekorPanen, "Ekor panen");
+
+                await tx.panenHistoris.update({
+                    where: { id: panen.id },
+                    data: {
+                        jumlahTebar,
+                        ekorPanen,
+                    },
+                });
+
+                const tampil = (nilai: number | null) =>
+                    nilai === null ? "belum diketahui" : `${nilai} ekor`;
+
+                note =
+                    `Koreksi panen ${panen.referensi}. ` +
+                    `Tebar: ${tampil(panen.jumlahTebar)} → ${tampil(jumlahTebar)}. ` +
+                    `Panen: ${tampil(panen.ekorPanen)} → ${tampil(ekorPanen)}. ` +
+                    `Alasan: ${alasan}`;
+            } else if (tipe === "catatPemindahanSebelumnya") {
+                const kolamAsalId = text(input.kolamAsalId, "Kolam asal");
+                const kolamTujuanId = text(input.kolamTujuanId, "Kolam tujuan");
+
+                if (kolamAsalId === kolamTujuanId) {
+                    throw new InputError("Kolam asal dan tujuan harus berbeda.");
+                }
+
+                // Pastikan kedua kolam berada dalam usaha yang dipilih.
+                const [asal, tujuan] = await Promise.all([
+                    tx.kolam.findFirst({
+                        where: { id: kolamAsalId, usahaId },
+                    }),
+                    tx.kolam.findFirst({
+                        where: { id: kolamTujuanId, usahaId },
+                    }),
+                ]);
+
+                if (!asal || !tujuan) {
+                    throw new InputError("Kolam asal atau tujuan tidak ditemukan.");
+                }
+
+                const jumlahEkor = integer(input.jumlahEkor, "Jumlah ikan");
+
+                const tanggal =
+                    input.tanggal == null || input.tanggal === ""
+                        ? null
+                        : date(input.tanggal);
+
+                const catatan =
+                    typeof input.catatan === "string" && input.catatan.trim()
+                        ? text(input.catatan, "Catatan", 200)
+                        : null;
+
+                await tx.pemindahanHistoris.create({
+                    data: {
+                        usahaId,
+                        kolamAsalId,
+                        kolamTujuanId,
+                        jumlahEkor,
+                        jumlahEstimasi: input.jumlahEstimasi === true,
+                        tanggal,
+                        catatan,
+                    },
+                });
+
+                note =
+                    `Pemindahan sebelumnya: ${jumlahEkor} ekor ` +
+                    `dari ${asal.nama} ke ${tujuan.nama}. ` +
+                    `Jumlah ikan aktif tidak berubah.`;
+            } else if (tipe === "kolam") {
                 const nama = text(input.nama, "Nama kolam", 100);
                 await tx.kolam.create({ data: { usahaId, nama } });
                 note = `Kolam ${nama} ditambahkan`;

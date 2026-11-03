@@ -1,5 +1,10 @@
-import KeuanganView from "@/features/keuangan/KeuanganView";
+import { Suspense } from "react";
+import ServerPage from "@/features/server/ServerPage";
 
 export default function Page() {
-  return <KeuanganView />;
+  return (
+    <Suspense fallback={<p>Memuat data keuangan…</p>}>
+      <ServerPage tab="keuangan" />
+    </Suspense>
+  );
 }

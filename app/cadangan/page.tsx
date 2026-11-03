@@ -1,5 +1,10 @@
-import CadanganView from "@/features/cadangan/CadanganView";
+import { Suspense } from "react";
+import ServerPage from "@/features/server/ServerPage";
 
 export default function Page() {
-  return <CadanganView />;
+  return (
+    <Suspense fallback={<p>Memuat data cadangan…</p>}>
+      <ServerPage tab="cadangan" />
+    </Suspense>
+  );
 }

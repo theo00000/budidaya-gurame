@@ -189,6 +189,8 @@ export type UsahaWhereInput = {
   pakan?: Prisma.PakanServerListRelationFilter
   operasi?: Prisma.OperasiListRelationFilter
   arsip?: Prisma.XOR<Prisma.ArsipLokalNullableScalarRelationFilter, Prisma.ArsipLokalWhereInput> | null
+  panenHistoris?: Prisma.PanenHistorisListRelationFilter
+  pemindahanHistoris?: Prisma.PemindahanHistorisListRelationFilter
 }
 
 export type UsahaOrderByWithRelationInput = {
@@ -204,6 +206,8 @@ export type UsahaOrderByWithRelationInput = {
   pakan?: Prisma.PakanServerOrderByRelationAggregateInput
   operasi?: Prisma.OperasiOrderByRelationAggregateInput
   arsip?: Prisma.ArsipLokalOrderByWithRelationInput
+  panenHistoris?: Prisma.PanenHistorisOrderByRelationAggregateInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisOrderByRelationAggregateInput
 }
 
 export type UsahaWhereUniqueInput = Prisma.AtLeast<{
@@ -222,6 +226,8 @@ export type UsahaWhereUniqueInput = Prisma.AtLeast<{
   pakan?: Prisma.PakanServerListRelationFilter
   operasi?: Prisma.OperasiListRelationFilter
   arsip?: Prisma.XOR<Prisma.ArsipLokalNullableScalarRelationFilter, Prisma.ArsipLokalWhereInput> | null
+  panenHistoris?: Prisma.PanenHistorisListRelationFilter
+  pemindahanHistoris?: Prisma.PemindahanHistorisListRelationFilter
 }, "id">
 
 export type UsahaOrderByWithAggregationInput = {
@@ -258,6 +264,8 @@ export type UsahaCreateInput = {
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateInput = {
@@ -272,6 +280,8 @@ export type UsahaUncheckedCreateInput = {
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUpdateInput = {
@@ -286,6 +296,8 @@ export type UsahaUpdateInput = {
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateInput = {
@@ -300,6 +312,8 @@ export type UsahaUncheckedUpdateInput = {
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateManyInput = {
@@ -490,6 +504,34 @@ export type UsahaUpdateOneRequiredWithoutArsipNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsahaUpdateToOneWithWhereWithoutArsipInput, Prisma.UsahaUpdateWithoutArsipInput>, Prisma.UsahaUncheckedUpdateWithoutArsipInput>
 }
 
+export type UsahaCreateNestedOneWithoutPanenHistorisInput = {
+  create?: Prisma.XOR<Prisma.UsahaCreateWithoutPanenHistorisInput, Prisma.UsahaUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.UsahaCreateOrConnectWithoutPanenHistorisInput
+  connect?: Prisma.UsahaWhereUniqueInput
+}
+
+export type UsahaUpdateOneRequiredWithoutPanenHistorisNestedInput = {
+  create?: Prisma.XOR<Prisma.UsahaCreateWithoutPanenHistorisInput, Prisma.UsahaUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.UsahaCreateOrConnectWithoutPanenHistorisInput
+  upsert?: Prisma.UsahaUpsertWithoutPanenHistorisInput
+  connect?: Prisma.UsahaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsahaUpdateToOneWithWhereWithoutPanenHistorisInput, Prisma.UsahaUpdateWithoutPanenHistorisInput>, Prisma.UsahaUncheckedUpdateWithoutPanenHistorisInput>
+}
+
+export type UsahaCreateNestedOneWithoutPemindahanHistorisInput = {
+  create?: Prisma.XOR<Prisma.UsahaCreateWithoutPemindahanHistorisInput, Prisma.UsahaUncheckedCreateWithoutPemindahanHistorisInput>
+  connectOrCreate?: Prisma.UsahaCreateOrConnectWithoutPemindahanHistorisInput
+  connect?: Prisma.UsahaWhereUniqueInput
+}
+
+export type UsahaUpdateOneRequiredWithoutPemindahanHistorisNestedInput = {
+  create?: Prisma.XOR<Prisma.UsahaCreateWithoutPemindahanHistorisInput, Prisma.UsahaUncheckedCreateWithoutPemindahanHistorisInput>
+  connectOrCreate?: Prisma.UsahaCreateOrConnectWithoutPemindahanHistorisInput
+  upsert?: Prisma.UsahaUpsertWithoutPemindahanHistorisInput
+  connect?: Prisma.UsahaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsahaUpdateToOneWithWhereWithoutPemindahanHistorisInput, Prisma.UsahaUpdateWithoutPemindahanHistorisInput>, Prisma.UsahaUncheckedUpdateWithoutPemindahanHistorisInput>
+}
+
 export type UsahaCreateWithoutPemilikInput = {
   id?: string
   nama: string
@@ -501,6 +543,8 @@ export type UsahaCreateWithoutPemilikInput = {
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutPemilikInput = {
@@ -514,6 +558,8 @@ export type UsahaUncheckedCreateWithoutPemilikInput = {
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutPemilikInput = {
@@ -564,6 +610,8 @@ export type UsahaCreateWithoutKolamInput = {
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutKolamInput = {
@@ -577,6 +625,8 @@ export type UsahaUncheckedCreateWithoutKolamInput = {
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutKolamInput = {
@@ -606,6 +656,8 @@ export type UsahaUpdateWithoutKolamInput = {
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutKolamInput = {
@@ -619,6 +671,8 @@ export type UsahaUncheckedUpdateWithoutKolamInput = {
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateWithoutKasInput = {
@@ -632,6 +686,8 @@ export type UsahaCreateWithoutKasInput = {
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutKasInput = {
@@ -645,6 +701,8 @@ export type UsahaUncheckedCreateWithoutKasInput = {
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutKasInput = {
@@ -674,6 +732,8 @@ export type UsahaUpdateWithoutKasInput = {
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutKasInput = {
@@ -687,6 +747,8 @@ export type UsahaUncheckedUpdateWithoutKasInput = {
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateWithoutAnggaranInput = {
@@ -700,6 +762,8 @@ export type UsahaCreateWithoutAnggaranInput = {
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutAnggaranInput = {
@@ -713,6 +777,8 @@ export type UsahaUncheckedCreateWithoutAnggaranInput = {
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutAnggaranInput = {
@@ -742,6 +808,8 @@ export type UsahaUpdateWithoutAnggaranInput = {
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutAnggaranInput = {
@@ -755,6 +823,8 @@ export type UsahaUncheckedUpdateWithoutAnggaranInput = {
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateWithoutPakanInput = {
@@ -768,6 +838,8 @@ export type UsahaCreateWithoutPakanInput = {
   anggaran?: Prisma.AnggaranCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutPakanInput = {
@@ -781,6 +853,8 @@ export type UsahaUncheckedCreateWithoutPakanInput = {
   anggaran?: Prisma.AnggaranUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutPakanInput = {
@@ -810,6 +884,8 @@ export type UsahaUpdateWithoutPakanInput = {
   anggaran?: Prisma.AnggaranUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutPakanInput = {
@@ -823,6 +899,8 @@ export type UsahaUncheckedUpdateWithoutPakanInput = {
   anggaran?: Prisma.AnggaranUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateWithoutOperasiInput = {
@@ -836,6 +914,8 @@ export type UsahaCreateWithoutOperasiInput = {
   anggaran?: Prisma.AnggaranCreateNestedManyWithoutUsahaInput
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutOperasiInput = {
@@ -849,6 +929,8 @@ export type UsahaUncheckedCreateWithoutOperasiInput = {
   anggaran?: Prisma.AnggaranUncheckedCreateNestedManyWithoutUsahaInput
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutOperasiInput = {
@@ -878,6 +960,8 @@ export type UsahaUpdateWithoutOperasiInput = {
   anggaran?: Prisma.AnggaranUpdateManyWithoutUsahaNestedInput
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutOperasiInput = {
@@ -891,6 +975,8 @@ export type UsahaUncheckedUpdateWithoutOperasiInput = {
   anggaran?: Prisma.AnggaranUncheckedUpdateManyWithoutUsahaNestedInput
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateWithoutArsipInput = {
@@ -904,6 +990,8 @@ export type UsahaCreateWithoutArsipInput = {
   anggaran?: Prisma.AnggaranCreateNestedManyWithoutUsahaInput
   pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaUncheckedCreateWithoutArsipInput = {
@@ -917,6 +1005,8 @@ export type UsahaUncheckedCreateWithoutArsipInput = {
   anggaran?: Prisma.AnggaranUncheckedCreateNestedManyWithoutUsahaInput
   pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
   operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
 }
 
 export type UsahaCreateOrConnectWithoutArsipInput = {
@@ -946,6 +1036,8 @@ export type UsahaUpdateWithoutArsipInput = {
   anggaran?: Prisma.AnggaranUpdateManyWithoutUsahaNestedInput
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutArsipInput = {
@@ -959,6 +1051,160 @@ export type UsahaUncheckedUpdateWithoutArsipInput = {
   anggaran?: Prisma.AnggaranUncheckedUpdateManyWithoutUsahaNestedInput
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+}
+
+export type UsahaCreateWithoutPanenHistorisInput = {
+  id?: string
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pemilik: Prisma.PenggunaCreateNestedOneWithoutUsahaInput
+  kolam?: Prisma.KolamCreateNestedManyWithoutUsahaInput
+  kas?: Prisma.KasCreateNestedManyWithoutUsahaInput
+  anggaran?: Prisma.AnggaranCreateNestedManyWithoutUsahaInput
+  pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
+  operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
+  arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisCreateNestedManyWithoutUsahaInput
+}
+
+export type UsahaUncheckedCreateWithoutPanenHistorisInput = {
+  id?: string
+  nama: string
+  pemilikId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  kolam?: Prisma.KolamUncheckedCreateNestedManyWithoutUsahaInput
+  kas?: Prisma.KasUncheckedCreateNestedManyWithoutUsahaInput
+  anggaran?: Prisma.AnggaranUncheckedCreateNestedManyWithoutUsahaInput
+  pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
+  operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
+  arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedCreateNestedManyWithoutUsahaInput
+}
+
+export type UsahaCreateOrConnectWithoutPanenHistorisInput = {
+  where: Prisma.UsahaWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsahaCreateWithoutPanenHistorisInput, Prisma.UsahaUncheckedCreateWithoutPanenHistorisInput>
+}
+
+export type UsahaUpsertWithoutPanenHistorisInput = {
+  update: Prisma.XOR<Prisma.UsahaUpdateWithoutPanenHistorisInput, Prisma.UsahaUncheckedUpdateWithoutPanenHistorisInput>
+  create: Prisma.XOR<Prisma.UsahaCreateWithoutPanenHistorisInput, Prisma.UsahaUncheckedCreateWithoutPanenHistorisInput>
+  where?: Prisma.UsahaWhereInput
+}
+
+export type UsahaUpdateToOneWithWhereWithoutPanenHistorisInput = {
+  where?: Prisma.UsahaWhereInput
+  data: Prisma.XOR<Prisma.UsahaUpdateWithoutPanenHistorisInput, Prisma.UsahaUncheckedUpdateWithoutPanenHistorisInput>
+}
+
+export type UsahaUpdateWithoutPanenHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilik?: Prisma.PenggunaUpdateOneRequiredWithoutUsahaNestedInput
+  kolam?: Prisma.KolamUpdateManyWithoutUsahaNestedInput
+  kas?: Prisma.KasUpdateManyWithoutUsahaNestedInput
+  anggaran?: Prisma.AnggaranUpdateManyWithoutUsahaNestedInput
+  pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
+  operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
+  arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
+}
+
+export type UsahaUncheckedUpdateWithoutPanenHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  pemilikId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  kolam?: Prisma.KolamUncheckedUpdateManyWithoutUsahaNestedInput
+  kas?: Prisma.KasUncheckedUpdateManyWithoutUsahaNestedInput
+  anggaran?: Prisma.AnggaranUncheckedUpdateManyWithoutUsahaNestedInput
+  pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
+  operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
+  arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+}
+
+export type UsahaCreateWithoutPemindahanHistorisInput = {
+  id?: string
+  nama: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pemilik: Prisma.PenggunaCreateNestedOneWithoutUsahaInput
+  kolam?: Prisma.KolamCreateNestedManyWithoutUsahaInput
+  kas?: Prisma.KasCreateNestedManyWithoutUsahaInput
+  anggaran?: Prisma.AnggaranCreateNestedManyWithoutUsahaInput
+  pakan?: Prisma.PakanServerCreateNestedManyWithoutUsahaInput
+  operasi?: Prisma.OperasiCreateNestedManyWithoutUsahaInput
+  arsip?: Prisma.ArsipLokalCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedManyWithoutUsahaInput
+}
+
+export type UsahaUncheckedCreateWithoutPemindahanHistorisInput = {
+  id?: string
+  nama: string
+  pemilikId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  kolam?: Prisma.KolamUncheckedCreateNestedManyWithoutUsahaInput
+  kas?: Prisma.KasUncheckedCreateNestedManyWithoutUsahaInput
+  anggaran?: Prisma.AnggaranUncheckedCreateNestedManyWithoutUsahaInput
+  pakan?: Prisma.PakanServerUncheckedCreateNestedManyWithoutUsahaInput
+  operasi?: Prisma.OperasiUncheckedCreateNestedManyWithoutUsahaInput
+  arsip?: Prisma.ArsipLokalUncheckedCreateNestedOneWithoutUsahaInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedCreateNestedManyWithoutUsahaInput
+}
+
+export type UsahaCreateOrConnectWithoutPemindahanHistorisInput = {
+  where: Prisma.UsahaWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsahaCreateWithoutPemindahanHistorisInput, Prisma.UsahaUncheckedCreateWithoutPemindahanHistorisInput>
+}
+
+export type UsahaUpsertWithoutPemindahanHistorisInput = {
+  update: Prisma.XOR<Prisma.UsahaUpdateWithoutPemindahanHistorisInput, Prisma.UsahaUncheckedUpdateWithoutPemindahanHistorisInput>
+  create: Prisma.XOR<Prisma.UsahaCreateWithoutPemindahanHistorisInput, Prisma.UsahaUncheckedCreateWithoutPemindahanHistorisInput>
+  where?: Prisma.UsahaWhereInput
+}
+
+export type UsahaUpdateToOneWithWhereWithoutPemindahanHistorisInput = {
+  where?: Prisma.UsahaWhereInput
+  data: Prisma.XOR<Prisma.UsahaUpdateWithoutPemindahanHistorisInput, Prisma.UsahaUncheckedUpdateWithoutPemindahanHistorisInput>
+}
+
+export type UsahaUpdateWithoutPemindahanHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilik?: Prisma.PenggunaUpdateOneRequiredWithoutUsahaNestedInput
+  kolam?: Prisma.KolamUpdateManyWithoutUsahaNestedInput
+  kas?: Prisma.KasUpdateManyWithoutUsahaNestedInput
+  anggaran?: Prisma.AnggaranUpdateManyWithoutUsahaNestedInput
+  pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
+  operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
+  arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+}
+
+export type UsahaUncheckedUpdateWithoutPemindahanHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  pemilikId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  kolam?: Prisma.KolamUncheckedUpdateManyWithoutUsahaNestedInput
+  kas?: Prisma.KasUncheckedUpdateManyWithoutUsahaNestedInput
+  anggaran?: Prisma.AnggaranUncheckedUpdateManyWithoutUsahaNestedInput
+  pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
+  operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
+  arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaCreateManyPemilikInput = {
@@ -979,6 +1225,8 @@ export type UsahaUpdateWithoutPemilikInput = {
   pakan?: Prisma.PakanServerUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateWithoutPemilikInput = {
@@ -992,6 +1240,8 @@ export type UsahaUncheckedUpdateWithoutPemilikInput = {
   pakan?: Prisma.PakanServerUncheckedUpdateManyWithoutUsahaNestedInput
   operasi?: Prisma.OperasiUncheckedUpdateManyWithoutUsahaNestedInput
   arsip?: Prisma.ArsipLokalUncheckedUpdateOneWithoutUsahaNestedInput
+  panenHistoris?: Prisma.PanenHistorisUncheckedUpdateManyWithoutUsahaNestedInput
+  pemindahanHistoris?: Prisma.PemindahanHistorisUncheckedUpdateManyWithoutUsahaNestedInput
 }
 
 export type UsahaUncheckedUpdateManyWithoutPemilikInput = {
@@ -1012,6 +1262,8 @@ export type UsahaCountOutputType = {
   anggaran: number
   pakan: number
   operasi: number
+  panenHistoris: number
+  pemindahanHistoris: number
 }
 
 export type UsahaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1020,6 +1272,8 @@ export type UsahaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   anggaran?: boolean | UsahaCountOutputTypeCountAnggaranArgs
   pakan?: boolean | UsahaCountOutputTypeCountPakanArgs
   operasi?: boolean | UsahaCountOutputTypeCountOperasiArgs
+  panenHistoris?: boolean | UsahaCountOutputTypeCountPanenHistorisArgs
+  pemindahanHistoris?: boolean | UsahaCountOutputTypeCountPemindahanHistorisArgs
 }
 
 /**
@@ -1067,6 +1321,20 @@ export type UsahaCountOutputTypeCountOperasiArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.OperasiWhereInput
 }
 
+/**
+ * UsahaCountOutputType without action
+ */
+export type UsahaCountOutputTypeCountPanenHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PanenHistorisWhereInput
+}
+
+/**
+ * UsahaCountOutputType without action
+ */
+export type UsahaCountOutputTypeCountPemindahanHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PemindahanHistorisWhereInput
+}
+
 
 export type UsahaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1081,6 +1349,8 @@ export type UsahaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   pakan?: boolean | Prisma.Usaha$pakanArgs<ExtArgs>
   operasi?: boolean | Prisma.Usaha$operasiArgs<ExtArgs>
   arsip?: boolean | Prisma.Usaha$arsipArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Usaha$panenHistorisArgs<ExtArgs>
+  pemindahanHistoris?: boolean | Prisma.Usaha$pemindahanHistorisArgs<ExtArgs>
   _count?: boolean | Prisma.UsahaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usaha"]>
 
@@ -1119,6 +1389,8 @@ export type UsahaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   pakan?: boolean | Prisma.Usaha$pakanArgs<ExtArgs>
   operasi?: boolean | Prisma.Usaha$operasiArgs<ExtArgs>
   arsip?: boolean | Prisma.Usaha$arsipArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Usaha$panenHistorisArgs<ExtArgs>
+  pemindahanHistoris?: boolean | Prisma.Usaha$pemindahanHistorisArgs<ExtArgs>
   _count?: boolean | Prisma.UsahaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsahaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1138,6 +1410,8 @@ export type $UsahaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     pakan: Prisma.$PakanServerPayload<ExtArgs>[]
     operasi: Prisma.$OperasiPayload<ExtArgs>[]
     arsip: Prisma.$ArsipLokalPayload<ExtArgs> | null
+    panenHistoris: Prisma.$PanenHistorisPayload<ExtArgs>[]
+    pemindahanHistoris: Prisma.$PemindahanHistorisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1546,6 +1820,8 @@ export interface Prisma__UsahaClient<T, Null = never, ExtArgs extends runtime.Ty
   pakan<T extends Prisma.Usaha$pakanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usaha$pakanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PakanServerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   operasi<T extends Prisma.Usaha$operasiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usaha$operasiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OperasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   arsip<T extends Prisma.Usaha$arsipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usaha$arsipArgs<ExtArgs>>): Prisma.Prisma__ArsipLokalClient<runtime.Types.Result.GetResult<Prisma.$ArsipLokalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  panenHistoris<T extends Prisma.Usaha$panenHistorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usaha$panenHistorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PanenHistorisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pemindahanHistoris<T extends Prisma.Usaha$pemindahanHistorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usaha$pemindahanHistorisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PemindahanHistorisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2117,6 +2393,54 @@ export type Usaha$arsipArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.ArsipLokalInclude<ExtArgs> | null
   where?: Prisma.ArsipLokalWhereInput
+}
+
+/**
+ * Usaha.panenHistoris
+ */
+export type Usaha$panenHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PanenHistoris
+   */
+  select?: Prisma.PanenHistorisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PanenHistoris
+   */
+  omit?: Prisma.PanenHistorisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PanenHistorisInclude<ExtArgs> | null
+  where?: Prisma.PanenHistorisWhereInput
+  orderBy?: Prisma.PanenHistorisOrderByWithRelationInput | Prisma.PanenHistorisOrderByWithRelationInput[]
+  cursor?: Prisma.PanenHistorisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PanenHistorisScalarFieldEnum | Prisma.PanenHistorisScalarFieldEnum[]
+}
+
+/**
+ * Usaha.pemindahanHistoris
+ */
+export type Usaha$pemindahanHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PemindahanHistoris
+   */
+  select?: Prisma.PemindahanHistorisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PemindahanHistoris
+   */
+  omit?: Prisma.PemindahanHistorisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PemindahanHistorisInclude<ExtArgs> | null
+  where?: Prisma.PemindahanHistorisWhereInput
+  orderBy?: Prisma.PemindahanHistorisOrderByWithRelationInput | Prisma.PemindahanHistorisOrderByWithRelationInput[]
+  cursor?: Prisma.PemindahanHistorisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PemindahanHistorisScalarFieldEnum | Prisma.PemindahanHistorisScalarFieldEnum[]
 }
 
 /**

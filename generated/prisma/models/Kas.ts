@@ -43,6 +43,7 @@ export type KasMinAggregateOutputType = {
   keterangan: string | null
   panenId: string | null
   createdAt: Date | null
+  panenHistorisId: string | null
 }
 
 export type KasMaxAggregateOutputType = {
@@ -54,6 +55,7 @@ export type KasMaxAggregateOutputType = {
   keterangan: string | null
   panenId: string | null
   createdAt: Date | null
+  panenHistorisId: string | null
 }
 
 export type KasCountAggregateOutputType = {
@@ -65,6 +67,7 @@ export type KasCountAggregateOutputType = {
   keterangan: number
   panenId: number
   createdAt: number
+  panenHistorisId: number
   _all: number
 }
 
@@ -86,6 +89,7 @@ export type KasMinAggregateInputType = {
   keterangan?: true
   panenId?: true
   createdAt?: true
+  panenHistorisId?: true
 }
 
 export type KasMaxAggregateInputType = {
@@ -97,6 +101,7 @@ export type KasMaxAggregateInputType = {
   keterangan?: true
   panenId?: true
   createdAt?: true
+  panenHistorisId?: true
 }
 
 export type KasCountAggregateInputType = {
@@ -108,6 +113,7 @@ export type KasCountAggregateInputType = {
   keterangan?: true
   panenId?: true
   createdAt?: true
+  panenHistorisId?: true
   _all?: true
 }
 
@@ -206,6 +212,7 @@ export type KasGroupByOutputType = {
   keterangan: string
   panenId: string | null
   createdAt: Date
+  panenHistorisId: string | null
   _count: KasCountAggregateOutputType | null
   _avg: KasAvgAggregateOutputType | null
   _sum: KasSumAggregateOutputType | null
@@ -240,8 +247,10 @@ export type KasWhereInput = {
   keterangan?: Prisma.StringFilter<"Kas"> | string
   panenId?: Prisma.StringNullableFilter<"Kas"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Kas"> | Date | string
+  panenHistorisId?: Prisma.StringNullableFilter<"Kas"> | string | null
   usaha?: Prisma.XOR<Prisma.UsahaScalarRelationFilter, Prisma.UsahaWhereInput>
   panen?: Prisma.XOR<Prisma.PanenServerNullableScalarRelationFilter, Prisma.PanenServerWhereInput> | null
+  panenHistoris?: Prisma.XOR<Prisma.PanenHistorisNullableScalarRelationFilter, Prisma.PanenHistorisWhereInput> | null
 }
 
 export type KasOrderByWithRelationInput = {
@@ -253,13 +262,16 @@ export type KasOrderByWithRelationInput = {
   keterangan?: Prisma.SortOrder
   panenId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  panenHistorisId?: Prisma.SortOrderInput | Prisma.SortOrder
   usaha?: Prisma.UsahaOrderByWithRelationInput
   panen?: Prisma.PanenServerOrderByWithRelationInput
+  panenHistoris?: Prisma.PanenHistorisOrderByWithRelationInput
 }
 
 export type KasWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   panenId?: string
+  panenHistorisId?: string
   AND?: Prisma.KasWhereInput | Prisma.KasWhereInput[]
   OR?: Prisma.KasWhereInput[]
   NOT?: Prisma.KasWhereInput | Prisma.KasWhereInput[]
@@ -271,7 +283,8 @@ export type KasWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Kas"> | Date | string
   usaha?: Prisma.XOR<Prisma.UsahaScalarRelationFilter, Prisma.UsahaWhereInput>
   panen?: Prisma.XOR<Prisma.PanenServerNullableScalarRelationFilter, Prisma.PanenServerWhereInput> | null
-}, "id" | "panenId">
+  panenHistoris?: Prisma.XOR<Prisma.PanenHistorisNullableScalarRelationFilter, Prisma.PanenHistorisWhereInput> | null
+}, "id" | "panenId" | "panenHistorisId">
 
 export type KasOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -282,6 +295,7 @@ export type KasOrderByWithAggregationInput = {
   keterangan?: Prisma.SortOrder
   panenId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  panenHistorisId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.KasCountOrderByAggregateInput
   _avg?: Prisma.KasAvgOrderByAggregateInput
   _max?: Prisma.KasMaxOrderByAggregateInput
@@ -301,6 +315,7 @@ export type KasScalarWhereWithAggregatesInput = {
   keterangan?: Prisma.StringWithAggregatesFilter<"Kas"> | string
   panenId?: Prisma.StringNullableWithAggregatesFilter<"Kas"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Kas"> | Date | string
+  panenHistorisId?: Prisma.StringNullableWithAggregatesFilter<"Kas"> | string | null
 }
 
 export type KasCreateInput = {
@@ -312,6 +327,7 @@ export type KasCreateInput = {
   createdAt?: Date | string
   usaha: Prisma.UsahaCreateNestedOneWithoutKasInput
   panen?: Prisma.PanenServerCreateNestedOneWithoutKasInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedOneWithoutKasInput
 }
 
 export type KasUncheckedCreateInput = {
@@ -323,6 +339,7 @@ export type KasUncheckedCreateInput = {
   keterangan: string
   panenId?: string | null
   createdAt?: Date | string
+  panenHistorisId?: string | null
 }
 
 export type KasUpdateInput = {
@@ -334,6 +351,7 @@ export type KasUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usaha?: Prisma.UsahaUpdateOneRequiredWithoutKasNestedInput
   panen?: Prisma.PanenServerUpdateOneWithoutKasNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateOneWithoutKasNestedInput
 }
 
 export type KasUncheckedUpdateInput = {
@@ -345,6 +363,7 @@ export type KasUncheckedUpdateInput = {
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
   panenId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panenHistorisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type KasCreateManyInput = {
@@ -356,6 +375,7 @@ export type KasCreateManyInput = {
   keterangan: string
   panenId?: string | null
   createdAt?: Date | string
+  panenHistorisId?: string | null
 }
 
 export type KasUpdateManyMutationInput = {
@@ -376,6 +396,7 @@ export type KasUncheckedUpdateManyInput = {
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
   panenId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panenHistorisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type KasListRelationFilter = {
@@ -397,6 +418,7 @@ export type KasCountOrderByAggregateInput = {
   keterangan?: Prisma.SortOrder
   panenId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  panenHistorisId?: Prisma.SortOrder
 }
 
 export type KasAvgOrderByAggregateInput = {
@@ -412,6 +434,7 @@ export type KasMaxOrderByAggregateInput = {
   keterangan?: Prisma.SortOrder
   panenId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  panenHistorisId?: Prisma.SortOrder
 }
 
 export type KasMinOrderByAggregateInput = {
@@ -423,6 +446,7 @@ export type KasMinOrderByAggregateInput = {
   keterangan?: Prisma.SortOrder
   panenId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  panenHistorisId?: Prisma.SortOrder
 }
 
 export type KasSumOrderByAggregateInput = {
@@ -516,6 +540,38 @@ export type KasUncheckedUpdateOneWithoutPanenNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.KasUpdateToOneWithWhereWithoutPanenInput, Prisma.KasUpdateWithoutPanenInput>, Prisma.KasUncheckedUpdateWithoutPanenInput>
 }
 
+export type KasCreateNestedOneWithoutPanenHistorisInput = {
+  create?: Prisma.XOR<Prisma.KasCreateWithoutPanenHistorisInput, Prisma.KasUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.KasCreateOrConnectWithoutPanenHistorisInput
+  connect?: Prisma.KasWhereUniqueInput
+}
+
+export type KasUncheckedCreateNestedOneWithoutPanenHistorisInput = {
+  create?: Prisma.XOR<Prisma.KasCreateWithoutPanenHistorisInput, Prisma.KasUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.KasCreateOrConnectWithoutPanenHistorisInput
+  connect?: Prisma.KasWhereUniqueInput
+}
+
+export type KasUpdateOneWithoutPanenHistorisNestedInput = {
+  create?: Prisma.XOR<Prisma.KasCreateWithoutPanenHistorisInput, Prisma.KasUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.KasCreateOrConnectWithoutPanenHistorisInput
+  upsert?: Prisma.KasUpsertWithoutPanenHistorisInput
+  disconnect?: Prisma.KasWhereInput | boolean
+  delete?: Prisma.KasWhereInput | boolean
+  connect?: Prisma.KasWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KasUpdateToOneWithWhereWithoutPanenHistorisInput, Prisma.KasUpdateWithoutPanenHistorisInput>, Prisma.KasUncheckedUpdateWithoutPanenHistorisInput>
+}
+
+export type KasUncheckedUpdateOneWithoutPanenHistorisNestedInput = {
+  create?: Prisma.XOR<Prisma.KasCreateWithoutPanenHistorisInput, Prisma.KasUncheckedCreateWithoutPanenHistorisInput>
+  connectOrCreate?: Prisma.KasCreateOrConnectWithoutPanenHistorisInput
+  upsert?: Prisma.KasUpsertWithoutPanenHistorisInput
+  disconnect?: Prisma.KasWhereInput | boolean
+  delete?: Prisma.KasWhereInput | boolean
+  connect?: Prisma.KasWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KasUpdateToOneWithWhereWithoutPanenHistorisInput, Prisma.KasUpdateWithoutPanenHistorisInput>, Prisma.KasUncheckedUpdateWithoutPanenHistorisInput>
+}
+
 export type KasCreateWithoutUsahaInput = {
   id?: string
   tanggal: Date | string
@@ -524,6 +580,7 @@ export type KasCreateWithoutUsahaInput = {
   keterangan: string
   createdAt?: Date | string
   panen?: Prisma.PanenServerCreateNestedOneWithoutKasInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedOneWithoutKasInput
 }
 
 export type KasUncheckedCreateWithoutUsahaInput = {
@@ -534,6 +591,7 @@ export type KasUncheckedCreateWithoutUsahaInput = {
   keterangan: string
   panenId?: string | null
   createdAt?: Date | string
+  panenHistorisId?: string | null
 }
 
 export type KasCreateOrConnectWithoutUsahaInput = {
@@ -574,6 +632,7 @@ export type KasScalarWhereInput = {
   keterangan?: Prisma.StringFilter<"Kas"> | string
   panenId?: Prisma.StringNullableFilter<"Kas"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Kas"> | Date | string
+  panenHistorisId?: Prisma.StringNullableFilter<"Kas"> | string | null
 }
 
 export type KasCreateWithoutPanenInput = {
@@ -584,6 +643,7 @@ export type KasCreateWithoutPanenInput = {
   keterangan: string
   createdAt?: Date | string
   usaha: Prisma.UsahaCreateNestedOneWithoutKasInput
+  panenHistoris?: Prisma.PanenHistorisCreateNestedOneWithoutKasInput
 }
 
 export type KasUncheckedCreateWithoutPanenInput = {
@@ -594,6 +654,7 @@ export type KasUncheckedCreateWithoutPanenInput = {
   kategori: string
   keterangan: string
   createdAt?: Date | string
+  panenHistorisId?: string | null
 }
 
 export type KasCreateOrConnectWithoutPanenInput = {
@@ -620,6 +681,7 @@ export type KasUpdateWithoutPanenInput = {
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usaha?: Prisma.UsahaUpdateOneRequiredWithoutKasNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateOneWithoutKasNestedInput
 }
 
 export type KasUncheckedUpdateWithoutPanenInput = {
@@ -629,6 +691,67 @@ export type KasUncheckedUpdateWithoutPanenInput = {
   nominal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   kategori?: Prisma.StringFieldUpdateOperationsInput | string
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panenHistorisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type KasCreateWithoutPanenHistorisInput = {
+  id?: string
+  tanggal: Date | string
+  nominal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  kategori: string
+  keterangan: string
+  createdAt?: Date | string
+  usaha: Prisma.UsahaCreateNestedOneWithoutKasInput
+  panen?: Prisma.PanenServerCreateNestedOneWithoutKasInput
+}
+
+export type KasUncheckedCreateWithoutPanenHistorisInput = {
+  id?: string
+  usahaId: string
+  tanggal: Date | string
+  nominal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  kategori: string
+  keterangan: string
+  panenId?: string | null
+  createdAt?: Date | string
+}
+
+export type KasCreateOrConnectWithoutPanenHistorisInput = {
+  where: Prisma.KasWhereUniqueInput
+  create: Prisma.XOR<Prisma.KasCreateWithoutPanenHistorisInput, Prisma.KasUncheckedCreateWithoutPanenHistorisInput>
+}
+
+export type KasUpsertWithoutPanenHistorisInput = {
+  update: Prisma.XOR<Prisma.KasUpdateWithoutPanenHistorisInput, Prisma.KasUncheckedUpdateWithoutPanenHistorisInput>
+  create: Prisma.XOR<Prisma.KasCreateWithoutPanenHistorisInput, Prisma.KasUncheckedCreateWithoutPanenHistorisInput>
+  where?: Prisma.KasWhereInput
+}
+
+export type KasUpdateToOneWithWhereWithoutPanenHistorisInput = {
+  where?: Prisma.KasWhereInput
+  data: Prisma.XOR<Prisma.KasUpdateWithoutPanenHistorisInput, Prisma.KasUncheckedUpdateWithoutPanenHistorisInput>
+}
+
+export type KasUpdateWithoutPanenHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nominal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  kategori?: Prisma.StringFieldUpdateOperationsInput | string
+  keterangan?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usaha?: Prisma.UsahaUpdateOneRequiredWithoutKasNestedInput
+  panen?: Prisma.PanenServerUpdateOneWithoutKasNestedInput
+}
+
+export type KasUncheckedUpdateWithoutPanenHistorisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  usahaId?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nominal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  kategori?: Prisma.StringFieldUpdateOperationsInput | string
+  keterangan?: Prisma.StringFieldUpdateOperationsInput | string
+  panenId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -640,6 +763,7 @@ export type KasCreateManyUsahaInput = {
   keterangan: string
   panenId?: string | null
   createdAt?: Date | string
+  panenHistorisId?: string | null
 }
 
 export type KasUpdateWithoutUsahaInput = {
@@ -650,6 +774,7 @@ export type KasUpdateWithoutUsahaInput = {
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   panen?: Prisma.PanenServerUpdateOneWithoutKasNestedInput
+  panenHistoris?: Prisma.PanenHistorisUpdateOneWithoutKasNestedInput
 }
 
 export type KasUncheckedUpdateWithoutUsahaInput = {
@@ -660,6 +785,7 @@ export type KasUncheckedUpdateWithoutUsahaInput = {
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
   panenId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panenHistorisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type KasUncheckedUpdateManyWithoutUsahaInput = {
@@ -670,6 +796,7 @@ export type KasUncheckedUpdateManyWithoutUsahaInput = {
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
   panenId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  panenHistorisId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -683,8 +810,10 @@ export type KasSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   keterangan?: boolean
   panenId?: boolean
   createdAt?: boolean
+  panenHistorisId?: boolean
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   panen?: boolean | Prisma.Kas$panenArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kas$panenHistorisArgs<ExtArgs>
 }, ExtArgs["result"]["kas"]>
 
 export type KasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -696,8 +825,10 @@ export type KasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   keterangan?: boolean
   panenId?: boolean
   createdAt?: boolean
+  panenHistorisId?: boolean
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   panen?: boolean | Prisma.Kas$panenArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kas$panenHistorisArgs<ExtArgs>
 }, ExtArgs["result"]["kas"]>
 
 export type KasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -709,8 +840,10 @@ export type KasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   keterangan?: boolean
   panenId?: boolean
   createdAt?: boolean
+  panenHistorisId?: boolean
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   panen?: boolean | Prisma.Kas$panenArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kas$panenHistorisArgs<ExtArgs>
 }, ExtArgs["result"]["kas"]>
 
 export type KasSelectScalar = {
@@ -722,20 +855,24 @@ export type KasSelectScalar = {
   keterangan?: boolean
   panenId?: boolean
   createdAt?: boolean
+  panenHistorisId?: boolean
 }
 
-export type KasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "usahaId" | "tanggal" | "nominal" | "kategori" | "keterangan" | "panenId" | "createdAt", ExtArgs["result"]["kas"]>
+export type KasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "usahaId" | "tanggal" | "nominal" | "kategori" | "keterangan" | "panenId" | "createdAt" | "panenHistorisId", ExtArgs["result"]["kas"]>
 export type KasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   panen?: boolean | Prisma.Kas$panenArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kas$panenHistorisArgs<ExtArgs>
 }
 export type KasIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   panen?: boolean | Prisma.Kas$panenArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kas$panenHistorisArgs<ExtArgs>
 }
 export type KasIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usaha?: boolean | Prisma.UsahaDefaultArgs<ExtArgs>
   panen?: boolean | Prisma.Kas$panenArgs<ExtArgs>
+  panenHistoris?: boolean | Prisma.Kas$panenHistorisArgs<ExtArgs>
 }
 
 export type $KasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -743,6 +880,7 @@ export type $KasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   objects: {
     usaha: Prisma.$UsahaPayload<ExtArgs>
     panen: Prisma.$PanenServerPayload<ExtArgs> | null
+    panenHistoris: Prisma.$PanenHistorisPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -753,6 +891,7 @@ export type $KasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     keterangan: string
     panenId: string | null
     createdAt: Date
+    panenHistorisId: string | null
   }, ExtArgs["result"]["kas"]>
   composites: {}
 }
@@ -1149,6 +1288,7 @@ export interface Prisma__KasClient<T, Null = never, ExtArgs extends runtime.Type
   readonly [Symbol.toStringTag]: "PrismaPromise"
   usaha<T extends Prisma.UsahaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsahaDefaultArgs<ExtArgs>>): Prisma.Prisma__UsahaClient<runtime.Types.Result.GetResult<Prisma.$UsahaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   panen<T extends Prisma.Kas$panenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kas$panenArgs<ExtArgs>>): Prisma.Prisma__PanenServerClient<runtime.Types.Result.GetResult<Prisma.$PanenServerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  panenHistoris<T extends Prisma.Kas$panenHistorisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kas$panenHistorisArgs<ExtArgs>>): Prisma.Prisma__PanenHistorisClient<runtime.Types.Result.GetResult<Prisma.$PanenHistorisPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1186,6 +1326,7 @@ export interface KasFieldRefs {
   readonly keterangan: Prisma.FieldRef<"Kas", 'String'>
   readonly panenId: Prisma.FieldRef<"Kas", 'String'>
   readonly createdAt: Prisma.FieldRef<"Kas", 'DateTime'>
+  readonly panenHistorisId: Prisma.FieldRef<"Kas", 'String'>
 }
     
 
@@ -1603,6 +1744,25 @@ export type Kas$panenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
    */
   include?: Prisma.PanenServerInclude<ExtArgs> | null
   where?: Prisma.PanenServerWhereInput
+}
+
+/**
+ * Kas.panenHistoris
+ */
+export type Kas$panenHistorisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PanenHistoris
+   */
+  select?: Prisma.PanenHistorisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PanenHistoris
+   */
+  omit?: Prisma.PanenHistorisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PanenHistorisInclude<ExtArgs> | null
+  where?: Prisma.PanenHistorisWhereInput
 }
 
 /**
